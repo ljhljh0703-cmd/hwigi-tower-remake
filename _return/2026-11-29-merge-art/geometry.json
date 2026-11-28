@@ -1,0 +1,312 @@
+{
+  "390x844": {
+    "1": {
+      "foes": [],
+      "hero": {
+        "pose": "idle",
+        "scale": 2,
+        "scaleY": 2,
+        "foot": [
+          89,
+          376
+        ],
+        "camera": [
+          0,
+          0
+        ],
+        "opaque": [
+          41,
+          280,
+          171,
+          376
+        ]
+      },
+      "background": "floor-01-04.png",
+      "ground": 376,
+      "size": [
+        358,
+        474
+      ]
+    },
+    "17": {
+      "foes": [
+        {
+          "sheet": "upper-shield",
+          "pose": "ready",
+          "scale": 4,
+          "bounds": [
+            146,
+            255,
+            214,
+            355
+          ]
+        },
+        {
+          "sheet": "upper-dash",
+          "pose": "rear-ready",
+          "scale": 3,
+          "bounds": [
+            224,
+            220,
+            332,
+            295
+          ]
+        },
+        {
+          "sheet": "upper-support",
+          "pose": "rear-ready",
+          "scale": 3,
+          "bounds": [
+            342,
+            220,
+            384,
+            295
+          ]
+        }
+      ],
+      "hero": {
+        "pose": "idle",
+        "scale": 2,
+        "scaleY": 2,
+        "foot": [
+          54,
+          355
+        ],
+        "camera": [
+          0,
+          0
+        ],
+        "opaque": [
+          6,
+          259,
+          136,
+          355
+        ]
+      },
+      "background": "floor-15-17.png",
+      "ground": 355,
+      "size": [
+        390,
+        423
+      ],
+      "ledge": [
+        209,
+        295,
+        181,
+        60
+      ]
+    },
+    "19": {
+      "foes": [
+        {
+          "sheet": "upper-shield",
+          "pose": "ready",
+          "scale": 5,
+          "bounds": [
+            152,
+            230,
+            237,
+            355
+          ]
+        },
+        {
+          "sheet": "upper-boss",
+          "pose": "rear-ready",
+          "scale": 4,
+          "bounds": [
+            284,
+            191,
+            376,
+            295
+          ]
+        }
+      ],
+      "ledge": [
+        209,
+        295,
+        181,
+        60
+      ],
+      "hero": {
+        "pose": "idle",
+        "scale": 2,
+        "scaleY": 2,
+        "foot": [
+          54,
+          355
+        ],
+        "camera": [
+          0,
+          0
+        ],
+        "opaque": [
+          6,
+          259,
+          136,
+          355
+        ]
+      },
+      "background": "floor-18-19.png",
+      "ground": 355,
+      "size": [
+        390,
+        423
+      ]
+    }
+  },
+  "1440x900": {
+    "1": {
+      "foes": [],
+      "hero": {
+        "pose": "idle",
+        "scale": 4,
+        "scaleY": 4,
+        "foot": [
+          250,
+          696
+        ],
+        "camera": [
+          0,
+          0
+        ],
+        "opaque": [
+          154,
+          504,
+          414,
+          696
+        ]
+      },
+      "background": "floor-01-04.png",
+      "ground": 696,
+      "size": [
+        830,
+        794
+      ]
+    },
+    "17": {
+      "foes": [
+        {
+          "sheet": "upper-shield",
+          "pose": "ready",
+          "scale": 8,
+          "bounds": [
+            325,
+            496,
+            461,
+            696
+          ]
+        },
+        {
+          "sheet": "upper-dash",
+          "pose": "rear-ready",
+          "scale": 6,
+          "bounds": [
+            473,
+            276,
+            689,
+            426
+          ]
+        },
+        {
+          "sheet": "upper-support",
+          "pose": "rear-ready",
+          "scale": 6,
+          "bounds": [
+            713,
+            276,
+            797,
+            426
+          ]
+        }
+      ],
+      "hero": {
+        "pose": "idle",
+        "scale": 4,
+        "scaleY": 4,
+        "foot": [
+          149,
+          696
+        ],
+        "camera": [
+          0,
+          0
+        ],
+        "opaque": [
+          53,
+          504,
+          313,
+          696
+        ]
+      },
+      "background": "floor-15-17.png",
+      "ground": 696,
+      "size": [
+        830,
+        794
+      ],
+      "ledge": [
+        444,
+        426,
+        386,
+        110
+      ]
+    },
+    "19": {
+      "foes": [
+        {
+          "sheet": "upper-shield",
+          "pose": "ready",
+          "scale": 8,
+          "bounds": [
+            347,
+            496,
+            483,
+            696
+          ]
+        },
+        {
+          "sheet": "upper-boss",
+          "pose": "rear-ready",
+          "scale": 6,
+          "bounds": [
+            632,
+            270,
+            770,
+            426
+          ]
+        }
+      ],
+      "ledge": [
+        444,
+        426,
+        386,
+        110
+      ],
+      "hero": {
+        "pose": "idle",
+        "scale": 4,
+        "scaleY": 4,
+        "foot": [
+          149,
+          696
+        ],
+        "camera": [
+          0,
+          0
+        ],
+        "opaque": [
+          53,
+          504,
+          313,
+          696
+        ]
+      },
+      "background": "floor-18-19.png",
+      "ground": 696,
+      "size": [
+        830,
+        794
+      ]
+    }
+  }
+}

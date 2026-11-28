@@ -4,7 +4,7 @@ name: Combat art validation
 # no Pages permissions, no artifact upload for deployment, no deploy step.
 on:
   push:
-    branches: [paseo/combat-art-20261129, codex/polish-1129]
+    branches: [paseo/combat-art-20261129]
   workflow_dispatch:
 
 permissions:
