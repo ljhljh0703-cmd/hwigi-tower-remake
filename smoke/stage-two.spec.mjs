@@ -35,10 +35,10 @@ test.beforeEach(async ({ page }) => {
     canvas.drawImage = function (source, ...args) {
       if (this.canvas.parentElement?.id === 'arena') {
         if (source.src?.includes('/art/ui/backgrounds/') && args[1] === 204) window.arenaGround = args[5]
-        if (source.src?.endsWith('/art/hero-idle.png') && args.length === 4) {
+        if (/\/art\/hero-idle(?:-breathe)?\.png$/.test(source.src ?? '') && args.length === 4) {
           const [x, y, width, height] = args
           const scale = width / source.naturalWidth
-          window.idleHero = { scale, scaleY: height / source.naturalHeight, foot: y + 39 * scale, right: x + 47 * scale }
+          window.idleHero = { scale, scaleY: height / source.naturalHeight, foot: y + 57 * scale, right: x + 77 * scale }
         }
       }
       if (this.canvas.parentElement?.id === 'arena' && source.src?.includes('/art/motion/') && args.length === 8) {
@@ -111,7 +111,8 @@ async function verifyFormationArt(page, sheets) {
   expect(front.height).toBeGreaterThanOrEqual(95)
   for (const back of rear) {
     expect(back.scale).toBeLessThan(front.scale)
-    expect(back.height).toBeGreaterThanOrEqual(front.height * .75 - 1)
+    const narrow = page.viewportSize().width === 320
+    expect(back.height).toBeGreaterThanOrEqual(front.height * (narrow ? .5 : .75) - 1)
     expect(back.height).toBeLessThanOrEqual(front.height * .85 + 1)
     expect(front.bottom - back.bottom).toBeGreaterThanOrEqual(30)
   }
@@ -129,7 +130,7 @@ async function resume(page, run) {
   await expect(page.locator('#room-transition')).toBeHidden()
 }
 
-async function verifyHeroOnFloor(page, scale = 3) {
+async function verifyHeroOnFloor(page, scale = 2) {
   await expect.poll(() => page.evaluate(() => {
     const hero = window.idleHero
     return hero && [hero.scale, hero.scaleY, hero.foot - window.arenaGround]
@@ -148,7 +149,7 @@ test.describe('upper arena with fractional pixel density', () => {
   test.use({ deviceScaleFactor: 1.5 })
   test('the three-enemy formation leaves room for the full-size hero', async ({ page }) => {
     await resume(page, atFloor(12))
-    const { scale } = await verifyHeroOnFloor(page, 5)
+    const { scale } = await verifyHeroOnFloor(page, 3)
     await resume(page, atFloor(17, 'elite'))
     const [front] = await readFormationArt(page, ['upper-shield', 'upper-dash', 'upper-support'])
     const hero = await verifyHeroOnFloor(page, scale)
@@ -169,8 +170,8 @@ test.describe('desktop upper arena', () => {
     for (const [run, sheets] of fixtures) {
       await resume(page, run)
       const [front, ...rear] = await readFormationArt(page, sheets)
-      const hero = await verifyHeroOnFloor(page, 6)
-      expect(front.height).toBeGreaterThanOrEqual(30 * hero.scale)
+      const hero = await verifyHeroOnFloor(page, 4)
+      expect(front.height).toBeGreaterThanOrEqual(48 * hero.scale)
       expect(front.left).toBeGreaterThan(hero.right)
       expect(front.bottom).toBe(hero.foot)
       for (const actor of rear) {

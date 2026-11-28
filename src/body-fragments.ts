@@ -16,7 +16,7 @@ const sites = [
 // Whole fragments retain the pixels of the hit pose. These overrides affect
 // only the flight of the atlas regions that carry each boss's landmarks.
 export const bossFragmentFlights: Readonly<Partial<Record<string, FractureFlight>>> = {
-  'chain-warden-hit': {
+  'motion/chain-warden': {
     3: { lane: -.64, arc: 19, duration: 322 }, // exposed chain
     4: { lane: .99, arc: 17, duration: 344 }, // bronze shoulder
     5: { lane: -.96, arc: 5, duration: 264 }, // heavy flail

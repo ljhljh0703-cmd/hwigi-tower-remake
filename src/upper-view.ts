@@ -148,7 +148,7 @@ export class UpperView {
       brightEnemy = strongHit && !shortBeat
       const approach = shortBeat ? 96 : 120
       const motion = { id, heavy, weakened, repeat: attacker === id, approach }
-      this.arena.setUpperScene(formation, { ...motion, kind: 'attack' })
+      this.arena.setUpperScene(formation, { ...motion, kind: 'attack', amount: damage })
       await pause(approach)
       hp = Math.max(0, hp - damage)
       this.arena.setUpperScene(formation, { ...motion, kind: damage ? 'recoil' : 'block', amount: damage })
