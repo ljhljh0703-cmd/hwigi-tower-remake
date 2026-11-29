@@ -2412,7 +2412,7 @@ main[data-screen='defeat'] {
   }
   main[data-screen='battle'] { --battle-header: 44px; }
   [data-screen='battle'] :is(.masthead, .header-tools) { gap: 4px; }
-  [data-screen='battle'] .run-status { flex-wrap: nowrap; gap: 7px; }
+  [data-screen='battle'] .run-status { flex-wrap: nowrap; gap: 5px; }
   [data-screen='battle'] .header-tools { padding-inline-start: 4px; border-inline-start: 1px solid #867767; }
   #companion-flight { max-width: 32px; }
   #planning {

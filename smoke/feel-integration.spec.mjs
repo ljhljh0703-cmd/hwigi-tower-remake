@@ -243,8 +243,7 @@ for (const automatic of [false, true]) test(automatic
     await page.locator('#guard-dice button').first().tap()
     await expect(exact).toBeHidden()
     await page.locator('#pool-dice button').tap()
-    const guardSlot = await page.locator('#guard-dice').boundingBox()
-    await page.touchscreen.tap(guardSlot.x + guardSlot.width / 2, guardSlot.y + guardSlot.height - 3)
+    await page.locator('#guard-dice .die-seat:visible').first().tap()
     await expect(page.locator('#guard-dice button')).toHaveCount(3)
     await expect(exact).toBeVisible()
   }
