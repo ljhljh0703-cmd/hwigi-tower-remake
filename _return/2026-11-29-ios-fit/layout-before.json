@@ -1,0 +1,607 @@
+{
+  "320x568": {
+    "boxes": {
+      "#reroll": {
+        "x": 16,
+        "y": 504,
+        "width": 70,
+        "height": 44
+      },
+      "#extra-reroll": {
+        "x": 94,
+        "y": 504,
+        "width": 66.375,
+        "height": 44
+      },
+      "#resolve": {
+        "x": 168.375,
+        "y": 504,
+        "width": 135.625,
+        "height": 44
+      },
+      "#thumb-items button": {
+        "x": 17,
+        "y": 203,
+        "width": 54.296875,
+        "height": 45
+      },
+      "#pool-dice": {
+        "x": 64,
+        "y": 279,
+        "width": 192,
+        "height": 44
+      },
+      ".slot[data-dice-zone=\"attack\"]": {
+        "x": 16,
+        "y": 329,
+        "width": 140,
+        "height": 144
+      },
+      ".slot[data-dice-zone=\"guard\"]": {
+        "x": 164,
+        "y": 329,
+        "width": 140,
+        "height": 144
+      },
+      "#player-total": {
+        "x": 77.9140625,
+        "y": 140.15625,
+        "width": 44.203125,
+        "height": 16
+      },
+      "#enemy-total": {
+        "x": 259.5078125,
+        "y": 140.15625,
+        "width": 44.203125,
+        "height": 16
+      },
+      "#locked-die .unlock-chip": {
+        "x": 73.28125,
+        "y": 255,
+        "width": 179.71875,
+        "height": 24
+      },
+      "#run-coins": {
+        "x": 49.875,
+        "y": 14,
+        "width": 26.890625,
+        "height": 16
+      },
+      "#active-perk": {
+        "x": 80.765625,
+        "y": 0,
+        "width": 69.140625,
+        "height": 44
+      },
+      "#fight": {
+        "x": 151.90625,
+        "y": 14,
+        "width": 40.8125,
+        "height": 16
+      },
+      "#turn": {
+        "x": 194.71875,
+        "y": 14,
+        "width": 22.28125,
+        "height": 16
+      },
+      ".masthead .header-tools": {
+        "x": 219,
+        "y": 0,
+        "width": 100,
+        "height": 44
+      },
+      "#planning": {
+        "x": 16,
+        "y": 203,
+        "width": 288,
+        "height": 345
+      },
+      ".controls": {
+        "x": 16,
+        "y": 479,
+        "width": 288,
+        "height": 69
+      },
+      "#arena": {
+        "x": 16,
+        "y": 52,
+        "width": 288,
+        "height": 143
+      }
+    },
+    "toolbar": null,
+    "layoutHeight": 568,
+    "visualHeight": 568,
+    "scrollHeight": 568,
+    "pageEnd": "12px",
+    "healthOffset": "40px",
+    "attackOutline": "dashed"
+  },
+  "390x844": {
+    "boxes": {
+      "#reroll": {
+        "x": 16,
+        "y": 788,
+        "width": 70,
+        "height": 44
+      },
+      "#extra-reroll": {
+        "x": 94,
+        "y": 788,
+        "width": 66.375,
+        "height": 44
+      },
+      "#resolve": {
+        "x": 168.375,
+        "y": 788,
+        "width": 205.625,
+        "height": 44
+      },
+      "#thumb-items button": {
+        "x": 17,
+        "y": 487,
+        "width": 54.296875,
+        "height": 45
+      },
+      "#pool-dice": {
+        "x": 64,
+        "y": 563,
+        "width": 262,
+        "height": 44
+      },
+      ".slot[data-dice-zone=\"attack\"]": {
+        "x": 16,
+        "y": 613,
+        "width": 175,
+        "height": 144
+      },
+      ".slot[data-dice-zone=\"guard\"]": {
+        "x": 199,
+        "y": 613,
+        "width": 175,
+        "height": 144
+      },
+      "#player-total": {
+        "x": 69.515625,
+        "y": 420.15625,
+        "width": 44.203125,
+        "height": 16
+      },
+      "#enemy-total": {
+        "x": 300.515625,
+        "y": 420.15625,
+        "width": 44.203125,
+        "height": 16
+      },
+      "#locked-die .unlock-chip": {
+        "x": 108.28125,
+        "y": 539,
+        "width": 179.71875,
+        "height": 24
+      },
+      "#run-coins": {
+        "x": 64,
+        "y": 13.5,
+        "width": 33.421875,
+        "height": 17
+      },
+      "#active-perk": {
+        "x": 101.421875,
+        "y": 0,
+        "width": 48.140625,
+        "height": 44
+      },
+      "#fight": {
+        "x": 153.5625,
+        "y": 13.5,
+        "width": 43.53125,
+        "height": 17
+      },
+      "#turn": {
+        "x": 201.09375,
+        "y": 13.5,
+        "width": 28.90625,
+        "height": 17
+      },
+      ".masthead .header-tools": {
+        "x": 234,
+        "y": 0,
+        "width": 140,
+        "height": 44
+      },
+      "#planning": {
+        "x": 16,
+        "y": 487,
+        "width": 358,
+        "height": 345
+      },
+      ".controls": {
+        "x": 16,
+        "y": 763,
+        "width": 358,
+        "height": 69
+      },
+      "#arena": {
+        "x": 16,
+        "y": 52,
+        "width": 358,
+        "height": 423
+      }
+    },
+    "toolbar": null,
+    "layoutHeight": 844,
+    "visualHeight": 844,
+    "scrollHeight": 844,
+    "pageEnd": "12px",
+    "healthOffset": "40px",
+    "attackOutline": "dashed"
+  },
+  "1440x900": {
+    "boxes": {
+      "#reroll": {
+        "x": 918.40625,
+        "y": 700.203125,
+        "width": 222.640625,
+        "height": 63
+      },
+      "#extra-reroll": {
+        "x": 1156.546875,
+        "y": 700.203125,
+        "width": 222.65625,
+        "height": 63
+      },
+      "#resolve": {
+        "x": 918.40625,
+        "y": 778.703125,
+        "width": 460.796875,
+        "height": 76.5
+      },
+      "#thumb-items button": {
+        "x": 919.40625,
+        "y": 103.5,
+        "width": 60,
+        "height": 48
+      },
+      "#pool-dice": {
+        "x": 957.515625,
+        "y": 210,
+        "width": 382.578125,
+        "height": 76.3125
+      },
+      ".slot[data-dice-zone=\"attack\"]": {
+        "x": 918.40625,
+        "y": 319.8125,
+        "width": 222.640625,
+        "height": 339.890625
+      },
+      ".slot[data-dice-zone=\"guard\"]": {
+        "x": 1156.546875,
+        "y": 319.8125,
+        "width": 222.65625,
+        "height": 339.890625
+      },
+      "#player-total": {
+        "x": 198.3125,
+        "y": 828.15625,
+        "width": 44.203125,
+        "height": 16
+      },
+      "#enemy-total": {
+        "x": 656.3125,
+        "y": 828.15625,
+        "width": 44.203125,
+        "height": 16
+      },
+      "#locked-die .unlock-chip": {
+        "x": 1136.90625,
+        "y": 186,
+        "width": 179.71875,
+        "height": 24
+      },
+      "#run-coins": {
+        "x": 985.84375,
+        "y": 27,
+        "width": 33.421875,
+        "height": 17
+      },
+      "#active-perk": {
+        "x": 1027.265625,
+        "y": 13.5,
+        "width": 136.296875,
+        "height": 44
+      },
+      "#fight": {
+        "x": 1171.5625,
+        "y": 27,
+        "width": 43.53125,
+        "height": 17
+      },
+      "#turn": {
+        "x": 1223.09375,
+        "y": 27,
+        "width": 28.90625,
+        "height": 17
+      },
+      ".masthead .header-tools": {
+        "x": 1260,
+        "y": 13.5,
+        "width": 148,
+        "height": 44
+      },
+      "#planning": {
+        "x": 889.609375,
+        "y": 88,
+        "width": 518.390625,
+        "height": 796
+      },
+      ".controls": {
+        "x": 918.40625,
+        "y": 675.203125,
+        "width": 460.796875,
+        "height": 180
+      },
+      "#arena": {
+        "x": 33,
+        "y": 89,
+        "width": 829.703125,
+        "height": 794
+      }
+    },
+    "toolbar": null,
+    "layoutHeight": 900,
+    "visualHeight": 900,
+    "scrollHeight": 900,
+    "pageEnd": "16px",
+    "healthOffset": "40px",
+    "attackOutline": "dashed"
+  },
+  "webkit-iphone-13": {
+    "boxes": {
+      "#reroll": {
+        "x": 16,
+        "y": 788,
+        "width": 70,
+        "height": 44
+      },
+      "#extra-reroll": {
+        "x": 94,
+        "y": 788,
+        "width": 66.375,
+        "height": 44
+      },
+      "#resolve": {
+        "x": 168.375,
+        "y": 788,
+        "width": 205.625,
+        "height": 44
+      },
+      "#thumb-items button": {
+        "x": 17,
+        "y": 487,
+        "width": 52.03125,
+        "height": 45
+      },
+      "#pool-dice": {
+        "x": 64,
+        "y": 563,
+        "width": 262,
+        "height": 44
+      },
+      ".slot[data-dice-zone=\"attack\"]": {
+        "x": 16,
+        "y": 613,
+        "width": 175,
+        "height": 144
+      },
+      ".slot[data-dice-zone=\"guard\"]": {
+        "x": 199,
+        "y": 613,
+        "width": 175,
+        "height": 144
+      },
+      "#player-total": {
+        "x": 69.47917175292969,
+        "y": 420.15625,
+        "width": 44.203125,
+        "height": 16
+      },
+      "#enemy-total": {
+        "x": 300.47918701171875,
+        "y": 420.15625,
+        "width": 44.203125,
+        "height": 16
+      },
+      "#locked-die .unlock-chip": {
+        "x": 109.859375,
+        "y": 539,
+        "width": 178.140625,
+        "height": 24
+      },
+      "#run-coins": {
+        "x": 64,
+        "y": 133.3125,
+        "width": 33.484375,
+        "height": 15.359375
+      },
+      "#active-perk": {
+        "x": 101.484375,
+        "y": 119,
+        "width": 53.53125,
+        "height": 44
+      },
+      "#fight": {
+        "x": 159.015625,
+        "y": 132.5,
+        "width": 41.28125,
+        "height": 17
+      },
+      "#turn": {
+        "x": 204.296875,
+        "y": 132.5,
+        "width": 25.703125,
+        "height": 17
+      },
+      ".masthead .header-tools": {
+        "x": 234,
+        "y": 119,
+        "width": 140,
+        "height": 44
+      },
+      "#planning": {
+        "x": 16,
+        "y": 487,
+        "width": 358,
+        "height": 345
+      },
+      ".controls": {
+        "x": 16,
+        "y": 763,
+        "width": 358,
+        "height": 69
+      },
+      "#arena": {
+        "x": 16,
+        "y": 171,
+        "width": 358,
+        "height": 304
+      }
+    },
+    "toolbar": {
+      "x": 27.296875,
+      "y": 768,
+      "width": 335.40625,
+      "height": 48
+    },
+    "layoutHeight": 725,
+    "visualHeight": 725,
+    "scrollHeight": 725,
+    "pageEnd": "12px",
+    "healthOffset": "40px",
+    "attackOutline": "dashed"
+  },
+  "webkit-iphone-15": {
+    "boxes": {
+      "#reroll": {
+        "x": 16,
+        "y": 796,
+        "width": 70,
+        "height": 44
+      },
+      "#extra-reroll": {
+        "x": 94,
+        "y": 796,
+        "width": 66.375,
+        "height": 44
+      },
+      "#resolve": {
+        "x": 168.375,
+        "y": 796,
+        "width": 208.625,
+        "height": 44
+      },
+      "#thumb-items button": {
+        "x": 17,
+        "y": 495,
+        "width": 52.03125,
+        "height": 45
+      },
+      "#pool-dice": {
+        "x": 64,
+        "y": 571,
+        "width": 265,
+        "height": 44
+      },
+      ".slot[data-dice-zone=\"attack\"]": {
+        "x": 16,
+        "y": 621,
+        "width": 176.5,
+        "height": 144
+      },
+      ".slot[data-dice-zone=\"guard\"]": {
+        "x": 200.5,
+        "y": 621,
+        "width": 176.5,
+        "height": 144
+      },
+      "#player-total": {
+        "x": 69.14582824707031,
+        "y": 428.15625,
+        "width": 44.203125,
+        "height": 16
+      },
+      "#enemy-total": {
+        "x": 303.14581298828125,
+        "y": 428.15625,
+        "width": 44.203125,
+        "height": 16
+      },
+      "#locked-die .unlock-chip": {
+        "x": 111.359375,
+        "y": 547,
+        "width": 178.140625,
+        "height": 24
+      },
+      "#run-coins": {
+        "x": 64,
+        "y": 133.3125,
+        "width": 33.484375,
+        "height": 15.359375
+      },
+      "#active-perk": {
+        "x": 101.484375,
+        "y": 119,
+        "width": 56.53125,
+        "height": 44
+      },
+      "#fight": {
+        "x": 162.015625,
+        "y": 132.5,
+        "width": 41.28125,
+        "height": 17
+      },
+      "#turn": {
+        "x": 207.296875,
+        "y": 132.5,
+        "width": 25.703125,
+        "height": 17
+      },
+      ".masthead .header-tools": {
+        "x": 237,
+        "y": 119,
+        "width": 140,
+        "height": 44
+      },
+      "#planning": {
+        "x": 16,
+        "y": 495,
+        "width": 361,
+        "height": 345
+      },
+      ".controls": {
+        "x": 16,
+        "y": 771,
+        "width": 361,
+        "height": 69
+      },
+      "#arena": {
+        "x": 16,
+        "y": 171,
+        "width": 361,
+        "height": 312
+      }
+    },
+    "toolbar": {
+      "x": 27.5,
+      "y": 776,
+      "width": 338,
+      "height": 48
+    },
+    "layoutHeight": 733,
+    "visualHeight": 733,
+    "scrollHeight": 733,
+    "pageEnd": "12px",
+    "healthOffset": "40px",
+    "attackOutline": "dashed"
+  }
+}
