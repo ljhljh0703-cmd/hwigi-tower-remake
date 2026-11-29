@@ -9,7 +9,7 @@ import save from './fixtures/player-slime-save.json' with { type: 'json' }
 // Sample the visible arena on animation ticks after the engine has drawn both actors.
 function observe() {
   const draw = CanvasRenderingContext2D.prototype.drawImage
-  const review = window.motionReview = { phase: '', samples: [], images: [] }
+  const review = window.motionReview = { phase: '', elapsed: { idle: 0, exchange: 0 }, samples: [], images: [] }
   let lastActor, lastPose, lastPhase, lastCapture = -Infinity, phaseStart = 0
   CanvasRenderingContext2D.prototype.drawImage = function (img, ...args) {
     const result = draw.call(this, img, ...args)
@@ -27,12 +27,13 @@ function observe() {
     // The resolve button can precede the exchange by a dice/ego presentation.
     if (review.phase === 'exchange' && lastPhase !== 'exchange' && pose.startsWith('idle')) return
     if (lastPhase !== review.phase) phaseStart = now
+    const elapsed = Math.round(now - phaseStart)
+    review.elapsed[review.phase] = elapsed
     const changed = lastPhase !== review.phase || lastPose !== pose
-    if (changed) review.samples.push({ phase: review.phase, pose, ms: Math.round(now - phaseStart), x, y })
+    if (changed) review.samples.push({ phase: review.phase, pose, ms: elapsed, x, y })
     // Keep the stage floor fixed through viewport resizes; preserve the actor's own displacement.
     if (review.phase === 'idle') review.groundOffset = canvas.height - (y + h * 57 / 60)
     if (changed || now - lastCapture >= 64) {
-      const elapsed = Math.round(now - phaseStart)
       if (elapsed <= (review.phase === 'idle' ? 1250 : 2100)) {
         const height = Math.min(148, canvas.height)
         const top = Math.max(0, Math.min(canvas.height - height, Math.round(canvas.height - review.groundOffset - height + 20)))
@@ -69,7 +70,7 @@ for (const action of ['guard', 'attack']) {
     await expect(page.locator('#pool-dice button')).toHaveCount(3)
     await expect(page.getByText('슬라임 웅덩이', { exact: true }).first()).toBeVisible()
     await page.evaluate(() => { window.motionReview.phase = 'idle' })
-    await page.waitForFunction(() => window.motionReview.images.some(f => f.phase === 'idle' && f.ms >= 1160))
+    await page.waitForFunction(() => window.motionReview.elapsed.idle >= 1160)
     await page.evaluate(() => { window.motionReview.phase = '' })
     for (let i = 0; i < 3; i++) {
       await page.locator('#pool-dice button').first().click()
@@ -80,7 +81,7 @@ for (const action of ['guard', 'attack']) {
     await page.evaluate(() => { window.motionReview.phase = 'exchange' })
     await resolve.tap()
     // Native RAF, Web Animations, and timers share the same real-time presentation.
-    await page.waitForFunction(() => window.motionReview.images.some(f => f.phase === 'exchange' && f.ms >= 2010))
+    await page.waitForFunction(() => window.motionReview.elapsed.exchange >= 2010)
     const unlock = page.locator('#confirm-unlock')
     const health = () => page.locator('#player-hp, #enemy-hp').evaluateAll(nodes => nodes.map(node => node.value))
     let hp
