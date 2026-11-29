@@ -2446,13 +2446,19 @@ main[data-screen='defeat'] {
     inline-size: 100%;
     gap: 4px 3px;
   }
-  [data-screen='battle'] #battle:has(> #planning:not([hidden])) {
+  [data-screen='battle'] #battle:has(> #planning:not([hidden]), > .encounter .counter-over-field:not([hidden])) {
     align-self: stretch;
     grid-template-rows: minmax(var(--compact-arena-min, 124px), 1fr) auto;
     grid-auto-rows: auto;
     gap: 8px;
   }
-  [data-screen='battle'] #battle:has(> #planning:not([hidden])) .encounter { block-size: auto; }
+  [data-screen='battle'] #battle:has(> #planning:not([hidden]), > .encounter .counter-over-field:not([hidden])) .encounter {
+    block-size: auto;
+  }
+  [data-screen='battle'] #battle:has(> .encounter .counter-over-field:not([hidden])) #planning[hidden] {
+    display: grid !important;
+    visibility: hidden;
+  }
   [data-screen='battle'] #battle:has(> #planning:not([hidden])) .encounter:not(.upper-field) {
     --arena-footer: 62px;
     --vital-offset: 8px;
