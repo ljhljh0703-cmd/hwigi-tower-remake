@@ -2,5 +2,6 @@ node_modules/
 dist/
 .npm-cache/
 test-results/
+art-review-runs/
 __pycache__/
 *.pyc

@@ -1,4 +1,5 @@
 import heroContactRows from './hero-contact-rows.json' with { type: 'json' }
+import heroGeometry from './hero-geometry.json' with { type: 'json' }
 import poolFormat from './pool-format.json' with { type: 'json' }
 import poolClips from './pool-clips.json' with { type: 'json' }
 import { atlasCell, frame, readyFrame, attackFrame, hurtFrame } from './enemy-motion.ts'
@@ -41,17 +42,21 @@ const chamberFor = (floor: number) => floor <= 4 ? 0 : floor <= 8 ? 1 : floor <=
 const fallbackChamber = (floor: number) => floor <= 4 || floor === 13 || floor === 14 ? 0 : floor <= 8 || floor >= 15 && floor <= 17 ? 1 : 2
 const footerHeight = 98
 const actorDisplayScale = .8
-const heroFootX = 36
+const heroFootX = heroGeometry.pivot[0]
+const guardGlintEnds = [16, 30, 70, 108, 140] as const
+// The transparent pin follows the sword tip. A gap separates metal from the wake.
+const swordSweep = { art: 'sword-sweep', size: 64, tip: [59, 52], contactEnds: [24, 44, 65, 84] } as const
+const heroIdle = ['idle', 'idle-01', 'idle-02', 'idle-03', 'idle-breathe', 'idle-05', 'idle-06', 'idle-07', 'idle-08', 'idle-09'] as const
 const heroPoses = [
-  'idle', 'idle-breathe', 'guard-lift', 'guard', 'guard-brace', 'guard-middle', 'guard-low', 'attack-prepare', 'step',
-  'attack', 'attack-follow', 'hit', 'recover', 'fall', 'down',
+  ...heroIdle, 'guard-lift', 'guard', 'guard-brace', 'guard-middle', 'guard-low', 'attack-prepare',
+  'attack', 'hit', 'recover', 'fall', 'down',
 ] as const
 const hero: Sprite = {
-  name: 'hero', footY: 57,
+  name: 'hero', footY: heroGeometry.pivot[1],
   poses: Object.fromEntries(heroPoses.map((pose) => [pose, heroFootX])),
-  scale: 2.5, reach: [30, 60], head: 9, restReach: [25, 41],
+  scale: 2.5, reach: [30, 60], head: 12, restReach: [15, 25], slotReach: [25, 41],
 }
-const heroSwordTip = [94 + .5, 42 + .5] as const
+const heroSwordTip = [heroGeometry.swordTip[0] + .5, heroGeometry.swordTip[1] + .5] as const
 
 function nearestHeroContact(row: number, guarded: boolean) {
   const stances = guarded ? ['guard-brace', 'guard-middle', 'guard-low'] as const : ['hit'] as const
@@ -101,6 +106,7 @@ function swingTime(swing: Swing, now: number, speed: number) {
   const follow = swing.follow ?? heavyStrike.follow
   return 96 + Math.min(release, follow) / 3 + Math.max(0, release - follow)
 }
+
 const debrisDuration = 330
 const shadowFade = 60
 
@@ -161,8 +167,7 @@ function layoutUpperEnemies(roles: readonly UpperRole[], width: number, wide: bo
   const rightEdge = width - 4 * px
   const totalWidth = (items: number[]) => items.reduce((total, item) => total + item, 0)
   if (!desktop && roles.length > 1) {
-    // The repainted swordsman has a wider silhouette. Use whole-texel steps
-    // on tight screens, keeping the front's height at least the hero's.
+    // Reserve the painted idle silhouette and fit the formation in whole texels.
     const minFront = Math.ceil((hero.footY - hero.head) * player.scale / bodies[0][3])
     while (rightEdge - playerRight < totalWidth(widths) && scales.slice(1).some(scale => scale > 1)) {
       if (scales[0] > minFront) scales[0]--
@@ -416,7 +421,8 @@ export class Arena {
     if (!this.canvas.width || !this.canvas.height) return
     const styles = getComputedStyle(this.encounter)
     const footer = parseFloat(styles.getPropertyValue('--arena-footer')) || footerHeight
-    this.floor = Math.max(1, this.canvas.height - Math.round(footer * this.density))
+    const extraHeadroom = parseFloat(styles.getPropertyValue('--hero-headroom')) || 0
+    const hudFloor = Math.max(1, this.canvas.height - Math.round((footer - extraHeadroom) * this.density))
     const enemy = ENEMY_SPRITES[this.enemyId]
     const actors = this.enemyId === 'escort' ? [hero, ESCORT_SPRITE, enemy] : [hero, enemy]
     const { width: intentWidth, height: intentHeight } = this.intent.getBoundingClientRect()
@@ -426,14 +432,23 @@ export class Arena {
     const zoom = Number(styles.getPropertyValue('--arena-actor-zoom')) || 1
     const top = rail.height && stage.left < rail.right && rail.left < stage.right ? Math.max(gap, rail.bottom - stage.top + gap) : gap
     const { placements, shake } = layoutSprites(actors, this.canvas.width, this.density,
-      this.floor - (enemy === boss ? gap : top) * this.density, (intentHeight + gap) * this.density, zoom, Boolean(this.battle?.formation))
+      hudFloor - (enemy === boss ? gap : top) * this.density, (intentHeight + gap) * this.density, zoom, Boolean(this.battle?.formation))
     this.placements = placements
     this.shake = shake
+    // The raised blade reaches the top row of its cel. Borrow floor space in
+    // shallow arenas while keeping the controls at their original positions.
+    const player = placements.get(hero)!
+    const raisedRearReach = heroFootX - 1 // The raised blade ends in column 1.
+    const raisedFoot = 4 * this.density + raisedRearReach * player.scale
+    player.foot = Math.max(player.foot, Math.ceil(raisedFoot))
+    this.floor = Math.min(this.canvas.height - 1, Math.max(hudFloor, hero.footY * player.scale + 4 * this.density))
 
     const canvasLeft = parseFloat(this.canvas.style.left)
     const canvasTop = parseFloat(this.canvas.style.top)
     const x = (sprite: Sprite) => canvasLeft + placements.get(sprite)!.foot / this.density
     const ground = canvasTop + this.floor / this.density
+    const bladeTop = ground - hero.footY * player.scale / this.density
+    this.encounter.toggleAttribute('data-low-title', bladeTop < Math.max(10, top) + 24)
     const foe = placements.get(enemy)!
     const formation = Boolean(this.battle?.formation)
     const heroMetric = layoutMetric(hero, formation), enemyMetric = layoutMetric(enemy, formation)
@@ -489,13 +504,13 @@ export class Arena {
       this.bossNameBottom = Math.max(0, name.bottom - stage.top - canvasTop) * this.density
     }
     this.encounter.style.setProperty('--ground', `${ground}px`)
+    this.encounter.style.setProperty('--hud-ground', `${canvasTop + hudFloor / this.density}px`)
     const upper = this.battle?.formation
     this.upperDesktop = zoom > 1
     let enemyX = x(enemy)
     if (upper) {
       const tier = upperTier(stage.width, this.floor / this.density, this.upperDesktop)
       const px = Math.max(1, Math.round(this.density))
-      const player = placements.get(hero)!
       const edge = 4 * px + hero.restReach![0] * player.scale
       player.foot = this.upperDesktop ? Math.max(edge, Math.round(this.canvas.width * .18)) : edge
       const foes = livingEnemies(upper).map(enemy => enemy.id)
@@ -530,14 +545,29 @@ export class Arena {
   }
 
   private drawHero(pose: string, shift = 0, lift = 0) {
-    if (pose === 'idle' && !this.reducedMotion && Math.floor(performance.now() / 470) % 2) pose = 'idle-breathe'
+    if (pose === 'idle' && !this.reducedMotion) pose = heroIdle[Math.floor(performance.now() / 115) % heroIdle.length]
     const image = this.images.get('hero-' + pose)
     if (!image?.naturalWidth) return
     const { foot, scale } = this.placements.get(hero)!
     const anchoredX = Math.round(foot + shift - hero.poses[pose] * scale)
     const x = pose === 'down' ? Math.max(Math.ceil(3 * this.density), anchoredX) : anchoredX
+    const topPad = pose === 'attack-prepare' ? heroGeometry.attackTopPad : 0
     this.context.drawImage(image, x,
-      Math.round(this.floor + lift - hero.footY * scale), image.width * scale, image.height * scale)
+      Math.round(this.floor + lift - (hero.footY + topPad) * scale), image.width * scale, image.height * scale)
+  }
+
+  private drawSwordSweep(pose: string, shift: number, lift: number, contactAge: number) {
+    if (this.reducedMotion || this.heldParryAt !== undefined || pose !== 'attack' || contactAge < 0) return
+    const cell = swordSweep.contactEnds.findIndex(end => contactAge < end)
+    const art = this.images.get(swordSweep.art)
+    if (cell < 0 || !art?.naturalWidth) return
+    const { foot, scale } = this.placements.get(hero)!
+    const tip = heroGeometry.swordTip
+    const x = Math.round(foot + shift - heroFootX * scale) + (tip[0] - swordSweep.tip[0]) * scale
+    const y = Math.round(this.floor + lift - hero.footY * scale) + (tip[1] - swordSweep.tip[1]) * scale
+    const size = swordSweep.size
+    const sourceX = cell * size
+    this.context.drawImage(art, sourceX, 0, size, size, x, y, size * scale, size * scale)
   }
 
   private drawCell(pose: MotionFrame, foot: number, ground: number, scale: number, lift = 0, strikeHeight?: number) {
@@ -624,7 +654,6 @@ export class Arena {
     const actor = this.placements.get(sprite)!
     const hand = this.placements.get(hero)!
     const stance = guarded ? 'guard-brace' : 'hit'
-    const pixel = this.pixelData.get('hero-' + stance)
     const height = (tip[1] + .5 - atlas.pivot[1]) * actor.scale
     const row = hero.footY - .5 + height / hand.scale
     if (sprite.name !== 'slime-pool') {
@@ -633,10 +662,9 @@ export class Arena {
       const sy = this.floor + (y + .5 - hero.footY) * hand.scale
       return { stance: selected, x: sx, y: sy, shift: sx - this.atlasFoot(sprite) - (tip[0] + .5 - atlas.pivot[0]) * actor.scale, lift: sy - this.floor - height }
     }
-    const edge = this.edgePixel('hero-' + stance, [0, 0, pixel?.width ?? 104, pixel?.height ?? 60],
-      guarded ? Math.max(20, Math.min(26, row)) : Math.max(27, Math.min(31, row)), true)
-    const x = hand.foot + (edge.x + .5 - hero.poses[stance]) * hand.scale
-    const y = this.floor + (edge.y + .5 - hero.footY) * hand.scale
+    const [pixelX, pixelY] = guarded ? heroGeometry.poolGuard : heroGeometry.poolHit
+    const x = hand.foot + (pixelX + .5 - hero.poses[stance]) * hand.scale
+    const y = this.floor + (pixelY + .5 - hero.footY) * hand.scale
     return { stance, x, y, shift: x - (this.atlasFoot(sprite) + (tip[0] + .5 - atlas.pivot[0]) * actor.scale), lift: y - this.floor - height }
   }
 
@@ -773,6 +801,7 @@ export class Arena {
   }
 
   private draw(now = performance.now()) {
+    const glintAge = this.brace ? Math.max(0, (now - this.brace.at) * this.animationSpeed) : Infinity
     now = this.heldParryAt ?? now
     const { battle, canvas, context } = this
     context.clearRect(0, 0, canvas.width, canvas.height)
@@ -820,6 +849,8 @@ export class Arena {
     const brace = this.brace && age(this.brace.at) < 140 ? this.brace : undefined
     const swing = this.swing
     const swingAge = swing ? swingTime(swing, now, this.animationSpeed) : Infinity
+    const approach = swing?.heavy ? heavyStrike.approach : swing?.contact ?? 96
+    const contactAge = swing?.landed !== undefined ? age(swing.landed) : swing ? age(swing.start) - approach : Infinity
     const swingProgress = swing ? Math.max(0, Math.min(1, swingAge / swing.contact,
       1 - (swingAge - swing.contact - 50) / 94)) : 0
     const hit = this.falls.get('player') ?? this.impacts.filter(item => item.target === 'player').at(-1)
@@ -831,32 +862,35 @@ export class Arena {
     else if (hurt) pose = hit.defeated
       ? hurtAge < 72 ? 'hit' : hurtAge < 190 ? 'fall' : 'down'
       : hurtAge < 101 ? 'hit' : 'recover'
-    else if (swing && swingProgress > 0) pose = this.reducedMotion ? 'attack'
-      : swingAge < swing.contact * .34 ? 'attack-prepare'
-      : swingAge < swing.contact * .8 ? 'step'
-      : swingAge < swing.contact + (swing.heavy ? 12 : 35) ? 'attack' : 'attack-follow'
-    else if (approaching && attack.guarded) pose = this.reducedMotion || left < 113 ? 'guard' : 'guard-lift'
+    else if (swing && (swingProgress > 0 || swingAge === 0)) {
+      pose = this.reducedMotion || contactAge >= 0 ? 'attack' : 'attack-prepare'
+    }
+    else if (approaching && attack.guarded) {
+      pose = this.reducedMotion || left < 113 ? 'guard' : 'guard-lift'
+      // Leave a broad, low sword silhouette before the same high contact drawing.
+      if (enemy.name === 'slime-pool' && !this.reducedMotion && left >= 60 && left < 113) pose = 'guard-middle'
+    }
     if (pose === 'guard-brace' && attack && enemy.name !== 'slime-pool') {
       const striker = attack.escort && attack.index <= 0 && battle.escort ? ESCORT_SPRITE : enemy
       const intent = striker === ESCORT_SPRITE ? { ...attack.intent, id: 'impact', mechanic: undefined } : attack.intent
       pose = this.incomingPoint(attackFrame(striker.name, intent, attack.index > 0, attack.weakened, 'contact'), striker, true).stance
     }
     let dx = 0, dy = 0
-    if (swing && (pose === 'attack' || pose === 'step' || pose === 'attack-follow')) {
+    if (swing && pose === 'attack') {
       const point = this.bladePoint(swing.target)
       const t = this.reducedMotion ? 1 : swingProgress ** 2
       dx = (point.x - hand.foot - (heroSwordTip[0] - hero.poses.attack) * hand.scale) * t
       dy = (point.y - this.floor - (heroSwordTip[1] - hero.footY) * hand.scale) * t
-      if (swing.heavy && swingAge < 96) dx -= (1 - t) * 10 * this.density
-      if (swing.heavy && pose === 'attack-follow') dx += 8 * this.density * Math.sin(Math.PI * Math.min(1, (swingAge - 108) / 70))
-    } else if (pose === 'attack-prepare' && swing?.heavy) {
-      dx = -10 * this.density * Math.min(1, swingAge / 22)
+      if (swing.heavy && swingAge > 108) dx += 8 * this.density * Math.sin(Math.PI * Math.min(1, (swingAge - 108) / 70))
     } else if (!this.reducedMotion && !pose.startsWith('guard-') && pose !== 'hit' && (hurt || (brace && !brace.parry))) {
       // These two contact drawings already carry the recoil above the planted boot.
       const elapsed = age(brace?.at ?? hit!.start)
       dx = -(brace ? 3 : attack && attack.index < attack.count - 1 ? 4 : 9) * this.density * Math.sin(Math.PI * Math.min(1, Math.max(0, elapsed - 40) / 105))
     }
-    if (battle.playerHp > 0 || hurt) this.drawHero(pose, dx, dy)
+    if (battle.playerHp > 0 || hurt) {
+      if (swing) this.drawSwordSweep(pose, dx, dy, contactAge)
+      this.drawHero(pose, dx, dy)
+    }
     const paintEnemy = (sprite: Sprite, target: 'enemy' | 'escort') => {
       const placement = this.placements.get(sprite)
       if (!placement) return
@@ -1012,10 +1046,23 @@ export class Arena {
     paintEnemy(enemy, 'enemy')
     if (this.enemyId === 'escort') paintEnemy(ESCORT_SPRITE, 'escort')
     if (brace && attack) {
-      const p = this.incomingPoint(attackFrame(enemy.name, attack.intent, attack.index > 0, attack.weakened, 'contact'), enemy, true)
-      context.fillStyle = brace.parry ? '#fff4d6' : '#b89f87'
-      const size = Math.max(1, Math.round(this.density))
-      for (let i = 0; i < (brace.parry ? 3 : 1); i++) context.fillRect(Math.round(p.x + i * 4 * size), Math.round(p.y - i * size), (3 + i) * size, size)
+      const striker = attack.escort && attack.index <= 0 && battle.escort ? ESCORT_SPRITE : enemy
+      const intent = striker === ESCORT_SPRITE ? { ...attack.intent, id: 'impact', mechanic: undefined } : attack.intent
+      const p = this.incomingPoint(attackFrame(striker.name, intent, attack.index > 0, attack.weakened, 'contact'), striker, true)
+      const glint = this.images.get('guard-glint')
+      if (!this.reducedMotion && glint?.naturalWidth) {
+        // Holding the actor at the parry pose must not replay an extinguished spark.
+        const tick = guardGlintEnds.findIndex(end => glintAge < end)
+        if (tick >= 0) {
+          const scale = hand.scale
+          context.drawImage(glint, 38 * tick, brace.parry ? 36 : 0, 38, 36,
+            Math.round(p.x - 8.5 * scale), Math.round(p.y - 28.5 * scale), 38 * scale, 36 * scale)
+        }
+      } else {
+        context.fillStyle = brace.parry ? '#fff4d6' : '#b89f87'
+        const size = Math.max(1, Math.round(this.density))
+        for (let i = 0; i < (brace.parry ? 3 : 1); i++) context.fillRect(Math.round(p.x + i * 4 * size), Math.round(p.y - i * size), (3 + i) * size, size)
+      }
     }
     if (attack?.last !== undefined && attack.intent.id === 'critical' && since < 155 && !this.reducedMotion) {
       const px = Math.max(1, Math.round(this.density))
@@ -1095,7 +1142,9 @@ export class Arena {
     // after the camera translation.
     const heroSafeShift = (pose: string) => {
       const left = this.heroInkLeft(pose)
-      return left === undefined ? -Infinity : Math.ceil((heroFootX - left) * heroScale - heroX - cameraX)
+      // A blade ending flush against the back edge reads as a clipped sword.
+      const margin = pose === 'attack-prepare' ? 4 * px : 0
+      return left === undefined ? -Infinity : Math.ceil(margin + (heroFootX - left) * heroScale - heroX - cameraX)
     }
     if (foes.length) {
       context.fillStyle = '#bfa985'
@@ -1219,11 +1268,12 @@ export class Arena {
       this.drawCell(pose, x, y, scale, contactLift, contactRow)
       context.restore()
       if (isSource && motion.kind === 'swing') {
-        const t = this.reducedMotion ? 1 : Math.min(1, elapsed / (motion.approach ?? 106))
-        heroPose = t < .35 ? 'attack-prepare' : t < .82 ? 'step' : 'attack'
+        const approach = motion.approach ?? 111
+        const atTarget = this.reducedMotion || elapsed >= approach
+        heroPose = atTarget ? 'attack' : 'attack-prepare'
         const bladeY = floor + (heroSwordTip[1] - hero.footY) * heroScale
         const edge = this.edgePixel(art, cell.rect, atlas.pivot[1] + (bladeY - y) / scale - .5, false)
-        bladeOffset(x + (edge.x + .5 - atlas.pivot[0]) * scale, motion.approach ? t * t : t)
+        if (atTarget) bladeOffset(x + (edge.x + .5 - atlas.pivot[0]) * scale, 1)
       }
     }
     if (motion?.blade && motion.kind === 'hit' && elapsed < 145) {
@@ -1231,11 +1281,14 @@ export class Arena {
       const name = upperSprites[motion.id]
       const { cell } = atlasCell(frame(name, lane ? 'rear-ready' : 'ready'))
       const held = this.reducedMotion ? 1 : Math.min(1, (145 - elapsed) / 92)
-      heroPose = held === 1 ? 'attack' : 'attack-follow'
+      heroPose = 'attack'
       const { x, scale } = starting[lane]
       bladeOffset(x - Math.ceil(cell.bounds[2] * scale / 2), held)
     }
-    this.drawHero(heroPose, Math.max(bladeX, heroSafeShift(heroPose)))
+    const heroShift = Math.max(bladeX, heroSafeShift(heroPose))
+    if (motion?.kind === 'swing') this.drawSwordSweep(heroPose, heroShift, 0, elapsed - (motion.approach ?? 111))
+    if (motion?.kind === 'hit' && motion.blade) this.drawSwordSweep(heroPose, heroShift, 0, (now - motion.at) * this.animationSpeed)
+    this.drawHero(heroPose, heroShift)
     if (motion?.kind === 'hit' && !motion.defeated && !this.reducedMotion) {
       const material = upperMaterials[motion.id]
       const lane = previous?.findIndex(enemy => enemy.id === motion.id) ?? -1
@@ -1513,6 +1566,8 @@ export class Arena {
     this.load('motion/' + enemy.name)
     this.load(enemy.name + '-idle')
     this.load('motion/effects')
+    this.load('guard-glint')
+    this.load(swordSweep.art)
     if (enemyId === 'boss') this.load('motion/boss-special')
     if (enemyId === 'freeze') this.load('freeze-ready')
     if (enemyId === 'escort') {

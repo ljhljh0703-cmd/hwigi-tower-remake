@@ -19,6 +19,8 @@
 
 ## 전투 아트 제작
 
+- 플레이어는 LuizMelo의 무료 Fantasy Warrior를 사용한다. 추후 교체 작업은 [플레이어 검수 루프](docs/player-art-review.md)에 따라 한 동작씩 별도 작업 사본에서 진행한다. 제작자가 원본 셀과 실전 재생을 검토하고 실패·수정·재시험 근거를 남긴다.
+
 - 몬스터·검사·배경의 병렬 제작 분담, 편집 원본 경로, 재생성 명령은 [전투 아트 제작 기준](docs/art-authoring.md)을 따른다. 통합 담당이 매니페스트와 렌더러를 합친다.
 - 그림을 바꾸면 `python scripts/verify_art.py`로 편집본·게임 PNG·매니페스트·접점을 대조하고, 접점과 배치가 바뀐 경우 [기획 양식](docs/monster-design-template.md)의 표와 320·390 실제 전투로 다시 확인한다.
 

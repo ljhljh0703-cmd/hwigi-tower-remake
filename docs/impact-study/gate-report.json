@@ -1,0 +1,877 @@
+{
+  "build_digests": {
+    "base": "02223e918feada591e0b57893041c2af9fef77894141a9118de399423bd6aab1",
+    "candidate": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544"
+  },
+  "case_count": 32,
+  "passed": true,
+  "failures": [],
+  "cases": [
+    {
+      "id": "base-off-320-attack-n",
+      "frames": 105,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "02223e918feada591e0b57893041c2af9fef77894141a9118de399423bd6aab1",
+      "trail_geometry": null
+    },
+    {
+      "id": "base-off-320-attack-r",
+      "frames": 8,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "02223e918feada591e0b57893041c2af9fef77894141a9118de399423bd6aab1",
+      "trail_geometry": null
+    },
+    {
+      "id": "base-off-320-guard-n",
+      "frames": 73,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "02223e918feada591e0b57893041c2af9fef77894141a9118de399423bd6aab1",
+      "trail_geometry": null
+    },
+    {
+      "id": "base-off-320-guard-r",
+      "frames": 17,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "02223e918feada591e0b57893041c2af9fef77894141a9118de399423bd6aab1",
+      "trail_geometry": null
+    },
+    {
+      "id": "base-off-390-attack-n",
+      "frames": 118,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "02223e918feada591e0b57893041c2af9fef77894141a9118de399423bd6aab1",
+      "trail_geometry": null
+    },
+    {
+      "id": "base-off-390-attack-r",
+      "frames": 8,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "02223e918feada591e0b57893041c2af9fef77894141a9118de399423bd6aab1",
+      "trail_geometry": null
+    },
+    {
+      "id": "base-off-390-guard-n",
+      "frames": 83,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "02223e918feada591e0b57893041c2af9fef77894141a9118de399423bd6aab1",
+      "trail_geometry": null
+    },
+    {
+      "id": "base-off-390-guard-r",
+      "frames": 17,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "02223e918feada591e0b57893041c2af9fef77894141a9118de399423bd6aab1",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-off-320-attack-n",
+      "frames": 120,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-off-320-guard-n",
+      "frames": 83,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-off-390-attack-n",
+      "frames": 118,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-off-390-guard-n",
+      "frames": 83,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-trail-320-attack-n",
+      "frames": 111,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 15,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 5,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": {
+        "pass_gate": true,
+        "captured": true,
+        "min_x": 73,
+        "max_x": 80,
+        "max_span": 7,
+        "frames": 15,
+        "min_stamps": 5,
+        "max_stamps": 5
+      }
+    },
+    {
+      "id": "candidate-trail-320-guard-n",
+      "frames": 71,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 3,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 5,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": {
+        "pass_gate": true,
+        "captured": true,
+        "min_x": 73,
+        "max_x": 80,
+        "max_span": 7,
+        "frames": 3,
+        "min_stamps": 5,
+        "max_stamps": 5
+      }
+    },
+    {
+      "id": "candidate-trail-390-attack-n",
+      "frames": 118,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 16,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 5,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": {
+        "pass_gate": true,
+        "captured": true,
+        "min_x": 73,
+        "max_x": 80,
+        "max_span": 7,
+        "frames": 16,
+        "min_stamps": 5,
+        "max_stamps": 5
+      }
+    },
+    {
+      "id": "candidate-trail-390-guard-n",
+      "frames": 80,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 3,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 5,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": {
+        "pass_gate": true,
+        "captured": true,
+        "min_x": 73,
+        "max_x": 80,
+        "max_span": 7,
+        "frames": 3,
+        "min_stamps": 5,
+        "max_stamps": 5
+      }
+    },
+    {
+      "id": "candidate-shake-320-attack-n",
+      "frames": 119,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 12,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 3,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-shake-320-guard-n",
+      "frames": 81,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 11,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 4,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-shake-390-attack-n",
+      "frames": 116,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 11,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 3,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-shake-390-guard-n",
+      "frames": 83,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 13,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 4,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-recoil-320-attack-n",
+      "frames": 107,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-recoil-320-guard-n",
+      "frames": 71,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 3
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": -15
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-recoil-390-attack-n",
+      "frames": 117,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-recoil-390-guard-n",
+      "frames": 83,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 8
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": -23
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-all-320-attack-n",
+      "frames": 115,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 16,
+        "shake": 13,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 5,
+        "shake": 3,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": {
+        "pass_gate": true,
+        "captured": true,
+        "min_x": 73,
+        "max_x": 80,
+        "max_span": 7,
+        "frames": 16,
+        "min_stamps": 5,
+        "max_stamps": 5
+      }
+    },
+    {
+      "id": "candidate-all-320-attack-r",
+      "frames": 8,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-all-320-guard-n",
+      "frames": 79,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 5,
+        "shake": 11,
+        "recoil": 9
+      },
+      "peaks": {
+        "trail": 5,
+        "shake": 4,
+        "recoil": -24
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": {
+        "pass_gate": true,
+        "captured": true,
+        "min_x": 73,
+        "max_x": 80,
+        "max_span": 7,
+        "frames": 5,
+        "min_stamps": 5,
+        "max_stamps": 5
+      }
+    },
+    {
+      "id": "candidate-all-320-guard-r",
+      "frames": 17,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-all-390-attack-n",
+      "frames": 118,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 16,
+        "shake": 11,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 5,
+        "shake": 3,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": {
+        "pass_gate": true,
+        "captured": true,
+        "min_x": 73,
+        "max_x": 80,
+        "max_span": 7,
+        "frames": 16,
+        "min_stamps": 5,
+        "max_stamps": 5
+      }
+    },
+    {
+      "id": "candidate-all-390-attack-r",
+      "frames": 8,
+      "hp": [
+        16,
+        20
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    },
+    {
+      "id": "candidate-all-390-guard-n",
+      "frames": 83,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 4,
+        "shake": 15,
+        "recoil": 8
+      },
+      "peaks": {
+        "trail": 5,
+        "shake": 4,
+        "recoil": -23
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": {
+        "pass_gate": true,
+        "captured": true,
+        "min_x": 73,
+        "max_x": 80,
+        "max_span": 7,
+        "frames": 4,
+        "min_stamps": 5,
+        "max_stamps": 5
+      }
+    },
+    {
+      "id": "candidate-all-390-guard-r",
+      "frames": 17,
+      "hp": [
+        22,
+        26
+      ],
+      "active": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "peaks": {
+        "trail": 0,
+        "shake": 0,
+        "recoil": 0
+      },
+      "browser_sha": "14fe6e2ddf932307a01ea66e73715cce3557ea370b446cf96867405f55eff544",
+      "trail_geometry": null
+    }
+  ],
+  "visual_pairs": [
+    {
+      "fx": "trail",
+      "base": "base-off-320-attack-n/0177.png",
+      "candidate": "candidate-trail-320-attack-n/0176.png",
+      "base_ms": 177,
+      "candidate_ms": 176,
+      "pose": "attack",
+      "glint": null,
+      "value": 5,
+      "changed_pixels": 28,
+      "puddle_outline_stable": true,
+      "hero_world_bounds_equal": true,
+      "cameraA": [
+        0,
+        0
+      ],
+      "cameraB": [
+        0,
+        0
+      ]
+    },
+    {
+      "fx": "trail",
+      "base": "base-off-390-attack-n/0176.png",
+      "candidate": "candidate-trail-390-attack-n/0180.png",
+      "base_ms": 176,
+      "candidate_ms": 180,
+      "pose": "attack",
+      "glint": null,
+      "value": 5,
+      "changed_pixels": 28,
+      "puddle_outline_stable": true,
+      "hero_world_bounds_equal": true,
+      "cameraA": [
+        0,
+        0
+      ],
+      "cameraB": [
+        0,
+        0
+      ]
+    },
+    {
+      "fx": "shake",
+      "base": "base-off-320-guard-n/0420.png",
+      "candidate": "candidate-shake-320-guard-n/0412.png",
+      "base_ms": 420,
+      "candidate_ms": 412,
+      "pose": "guard-brace",
+      "glint": [
+        1,
+        0
+      ],
+      "value": 4,
+      "changed_pixels": 10417,
+      "puddle_outline_stable": false,
+      "hero_world_bounds_equal": true,
+      "cameraA": [
+        0,
+        0
+      ],
+      "cameraB": [
+        4,
+        0
+      ]
+    },
+    {
+      "fx": "shake",
+      "base": "base-off-390-guard-n/0411.png",
+      "candidate": "candidate-shake-390-guard-n/0412.png",
+      "base_ms": 411,
+      "candidate_ms": 412,
+      "pose": "guard-brace",
+      "glint": [
+        1,
+        0
+      ],
+      "value": 4,
+      "changed_pixels": 12844,
+      "puddle_outline_stable": false,
+      "hero_world_bounds_equal": true,
+      "cameraA": [
+        0,
+        0
+      ],
+      "cameraB": [
+        4,
+        0
+      ]
+    },
+    {
+      "fx": "recoil",
+      "base": "base-off-320-guard-n/0433.png",
+      "candidate": "candidate-recoil-320-guard-n/0433.png",
+      "base_ms": 433,
+      "candidate_ms": 433,
+      "pose": "guard-brace",
+      "glint": [
+        1,
+        1
+      ],
+      "value": -15,
+      "changed_pixels": 1349,
+      "puddle_outline_stable": true,
+      "hero_world_bounds_equal": true,
+      "cameraA": [
+        0,
+        0
+      ],
+      "cameraB": [
+        0,
+        0
+      ]
+    },
+    {
+      "fx": "recoil",
+      "base": "base-off-390-guard-n/0451.png",
+      "candidate": "candidate-recoil-390-guard-n/0449.png",
+      "base_ms": 451,
+      "candidate_ms": 449,
+      "pose": "guard-brace",
+      "glint": [
+        1,
+        2
+      ],
+      "value": -23,
+      "changed_pixels": 1230,
+      "puddle_outline_stable": true,
+      "hero_world_bounds_equal": true,
+      "cameraA": [
+        0,
+        0
+      ],
+      "cameraB": [
+        0,
+        0
+      ]
+    }
+  ],
+  "rejected_second_blade": {
+    "sha256": "c15e79bebc291a5153ee8d9429f5873de9bace7f2175d14c709b55f015c8981b",
+    "evidence": {
+      "pass_gate": false,
+      "captured": true,
+      "min_x": 51,
+      "max_x": 82,
+      "max_span": 31,
+      "frames": 15,
+      "min_stamps": 13,
+      "max_stamps": 36
+    }
+  },
+  "method": "Real-time Edge runs. Time is relative to the first non-idle actor draw. Pairing uses pose, flash phase, camera and actor destination. CSS layout may shift between phases, so the shake gate measures only the interval when a nonzero kick is rendered."
+}

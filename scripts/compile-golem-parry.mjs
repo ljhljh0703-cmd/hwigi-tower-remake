@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 
 const sharpPath = process.argv[2]
@@ -121,3 +122,4 @@ async function compile(name, drawings) {
 
 await compile('golem-parry', drawings)
 await compile('golem-counter', counterDrawings)
+execFileSync(process.env.PYTHON || 'python', [root + '/art-source/hero/build_actor.py', '--parry-only'], { stdio: 'inherit' })

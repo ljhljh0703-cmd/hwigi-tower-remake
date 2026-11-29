@@ -36,14 +36,14 @@
 | --- | --- | --- | --- |
 | 하층 몬스터 12종·소환체·보스 특수 | `art-source/monsters/*.aseprite`, 2배 밀도 `detail/` | `public/art/motion/`, `motion/detail/`, `motion/idle-alt/` | `scripts/verify_art.py` |
 | 슬라임 웅덩이 | `art-source/slime-pool/` (Aseprite·Spine·파츠, [사용법](../art-source/slime-pool/README.md)) | `motion/slime-pool-rig.png`, `-layers.png`, `src/pool-*.json` | Spine 재출력 뒤 `verify_art.py` |
-| 검사 | `art-source/hero/hero.aseprite` 13키, `art-source/hero-guards/` 중단·하단 방어 파츠 | `public/art/hero-*.png` (104×60, 발 (36, 57)) | `verify_art.py`, 접점 `src/hero-contact-rows.json` |
+| 검사 | `art-source/hero/hero.aseprite` 23키, `art-source/hero-guards/` 중단·하단 방어 파츠 | `public/art/hero-*.png` (104×60, 발 (36, 57)) | `verify_art.py`, 접점 `src/hero-contact-rows.json` |
 | 상층 몬스터 5시트 | `art-source/enemy-motion/authored/*.aseprite`, 무거운 셋의 제작 도구 `authored/heavy/` | `public/art/motion/upper-*.png`, `upper-*-idle.png`, `atlases/` | `node scripts/compile-enemy-motion-art.mjs <sharp>` |
 | 배경 | `art-source/backgrounds/*.ora`, 상층 `backgrounds/upper/*.ora`·`upper.py` | `public/art/ui/backgrounds/` | `verify_art.py` |
 
 - `compile-enemy-motion-art.mjs`를 인자 없이 실행하면 상층 다섯 시트만 Aseprite에서 다시 내보낸다. 하층 몬스터는 `art-source/monsters`가 원본이므로 raw에서 다시 컴파일하지 않는다(시도하면 오류). 내보낸 RGBA가 기존 파일과 같으면 승인된 PNG 바이트를 그대로 둔다. 매니페스트의 칸·피벗·경계·접점은 유지하고 `alphaPixels`와 `drawing`만 칠한 칸에서 다시 계산한다.
 - `upper-shield/down`의 기록된 경계 `[4, 30, 25, 13]`은 첫 상층 컴파일 때부터 실제 잉크 `[5, 30, 24, 13]`보다 1텍셀 넓다. 배치가 이 값에 맞춰져 있어 기록값을 유지하고, 컴파일러가 칠한 잉크를 별도로 대조한다.
 - `python scripts/verify_art.py`(Pillow 필요, `npm run verify:art`)는 편집본 합성과 게임 PNG, 매니페스트 경계·접지·공격점, 검사 접점 픽셀, 슬라임 클립 범위, 배경 ORA, 상층 Aseprite를 함께 대조한다.
-- 검사의 발 디딤 원작은 LuizMelo의 CC0 Hero Knight다. 원문은 [licenses/Hero-Knight.txt](../licenses/Hero-Knight.txt)에 있다.
+- 검사는 LuizMelo의 무료 CC0 Fantasy Warrior 원본에서 대기·이동·공격·피격·넘어짐을 가져왔다. 검 방어 높이는 게임 전용으로 조정했다. [제작 원본 및 재출력 절차](../art-source/hero/README.md)에 편집 경로, 접점 좌표, 포즈별 검수 기준이 있다.
 
 ## 최종 검수
 

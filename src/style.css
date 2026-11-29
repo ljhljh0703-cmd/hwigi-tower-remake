@@ -935,7 +935,7 @@ main[data-screen='battle'] {
   --item-dock-top: clamp(0px, calc((100dvh - 568px) * .15), 32px);
   inset: var(--item-dock-top) 4px auto;
   z-index: 6;
-  max-block-size: calc(var(--ground, 65%) + var(--vital-offset) - var(--item-dock-top) - 6px);
+  max-block-size: calc(var(--hud-ground, 65%) + var(--vital-offset) - var(--item-dock-top) - 6px);
   overflow: auto;
   background: #2b2725ee;
   box-shadow: 0 2px 12px #141119b0;
@@ -1063,6 +1063,10 @@ main[data-screen='battle'] {
 }
 
 #arena { position: absolute; inset: 0; overflow: clip; }
+/* Reserve room for forecast text on the shortest encounter fields. */
+@media (max-width: 340px) and (max-height: 620px) {
+  .encounter:is(.escort-room, .boss-room) { --hero-headroom: 8px; }
+}
 #arena canvas { position: absolute; display: block; image-rendering: pixelated; }
 
 .companion-tile {
@@ -1208,6 +1212,13 @@ main[data-screen='battle'] {
 }
 #intent .intent-escort { color: #f6c795; white-space: nowrap; }
 #encounter-name { position: absolute; z-index: 1; inset: var(--encounter-name-top, 10px) auto auto 10px; color: #f9d9ab; font-size: .9rem; }
+.encounter[data-low-title]:not(.boss-room) #encounter-name {
+  inset: calc(var(--ground) + 2px) 10px auto auto;
+  line-height: 14px;
+}
+.encounter[data-low-title]:not(.boss-room):is(:has(#charge-stop:not([hidden])), :has(#enemy-status:not([hidden]))) #encounter-name {
+  inset-inline: 10px auto;
+}
 .boss-room #encounter-name {
   inset: 8px 8px auto auto;
   padding: 3px 8px;
@@ -1253,7 +1264,7 @@ main[data-screen='battle'] {
 
 .vital {
   position: absolute;
-  inset-block-start: calc(var(--ground, 65%) + var(--vital-offset, 51px));
+  inset-block-start: calc(var(--hud-ground, 65%) + var(--vital-offset, 51px));
   inset-inline: 0;
   margin-inline: auto;
   padding: 3px 8px;
@@ -1355,7 +1366,7 @@ meter[data-empty] + .hp-trail { display: none; }
 .enemy { --impact-y: var(--enemy-body); }
 .escort-guard { --impact-y: var(--escort-body); }
 .vital > .damage-float {
-  inset-block-start: calc(var(--impact-y) - var(--ground) - var(--vital-offset));
+  inset-block-start: calc(var(--impact-y) - var(--hud-ground) - var(--vital-offset));
 }
 
 .damage-number {
@@ -1443,7 +1454,7 @@ meter[data-empty] + .hp-trail { display: none; }
 #hit-order {
   position: absolute;
   z-index: 1;
-  inset: calc(var(--ground) + var(--hit-order-offset, 114px)) auto auto 8px;
+  inset: calc(var(--hud-ground) + var(--hit-order-offset, 114px)) auto auto 8px;
   display: flex;
   align-items: stretch;
   gap: 4px;
