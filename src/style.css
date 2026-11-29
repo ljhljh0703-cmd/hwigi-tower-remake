@@ -31,11 +31,14 @@
 [hidden] { display: none !important; }
 
 body {
-  --page-end: 16px;
+  --page-top: env(safe-area-inset-top, 0px);
+  --page-margin: 16px;
+  --page-end: max(var(--page-margin), calc(env(safe-area-inset-bottom, 0px) + 8px), var(--toolbar-clearance, 0px));
+  --page-height: 100dvh;
   margin: 0;
   min-block-size: 100vh;
-  min-block-size: 100dvh;
-  padding: 0 16px var(--page-end);
+  min-block-size: var(--page-height);
+  padding: var(--page-top) max(16px, env(safe-area-inset-right, 0px)) var(--page-end) max(16px, env(safe-area-inset-left, 0px));
   background: linear-gradient(160deg, #46443d, #343430 62%);
 }
 
@@ -44,7 +47,7 @@ main {
   display: flex;
   flex-direction: column;
   width: min(100%, 880px);
-  min-block-size: calc(100dvh - var(--page-end));
+  min-block-size: calc(var(--page-height) - var(--page-top) - var(--page-end));
   margin-inline: auto;
   word-break: keep-all;
 }
@@ -108,13 +111,11 @@ h1, h2,
 }
 
 .run-status > span { display: inline-flex; align-items: center; gap: 5px; }
-#active-perk strong { color: #f1f0ee; white-space: nowrap; font-variant-numeric: tabular-nums; }
-#active-perk { min-inline-size: 42px; padding-inline: 3px; border-color: #77624e; gap: 3px; white-space: nowrap; }
+#active-perk { min-inline-size: 36px; min-block-size: 44px; padding: 0; border: 0; background: transparent; color: inherit; }
 #active-perk .pixel-icon { inline-size: 18px; block-size: 18px; }
-.active-perk-name { color: #f1dfc7; overflow: hidden; text-overflow: ellipsis; }
-#active-perk .perk-preview { display: none; }
+#active-perk :is(.active-perk-name, strong, .perk-preview) { display: none; }
 #turn { white-space: nowrap; }
-#active-perk.perk-ready strong { color: #f2ac98; }
+#active-perk.perk-ready { color: #f2ac98; }
 .perk-preview { display: inline-flex; align-items: center; gap: 3px; color: var(--muted); font-size: inherit; white-space: nowrap; }
 #fight { white-space: nowrap; }
 .icon-button, .icon-button:disabled { width: 44px; min-block-size: 44px; padding: 0; border: 0; background: transparent; font-size: 1.25rem; flex: none; }
@@ -1629,7 +1630,7 @@ meter[data-empty] + .hp-trail { display: none; }
   box-shadow: inset 0 0 0 2px #90a79a;
 }
 .slot:has(.slot-target:enabled) { cursor: pointer; touch-action: manipulation; }
-.slot:has(.slot-target:enabled):not(.drop-active) {
+.slot.drop-ready:not(.drop-active) {
   outline: 2px dashed #d8bb87;
   outline-offset: -4px;
 }
@@ -1733,17 +1734,17 @@ button.die:disabled { background: transparent; }
 
 .die-indicators {
   position: absolute;
-  inset: auto 0 100% auto;
+  inset: 1px 3px auto auto;
   display: flex;
   gap: 2px;
-  color: #f4d49a;
+  color: #60462f;
   pointer-events: none;
 }
 
+.companion-die .die-indicators { color: #f4d49a; }
 .die-indicators .icon {
-  inline-size: 12px;
-  block-size: 12px;
-  filter: drop-shadow(0 1px #1d1812);
+  inline-size: 11px;
+  block-size: 11px;
 }
 
 .slot .dice-row { row-gap: 12px; }
@@ -1828,10 +1829,10 @@ button.die:disabled { background: transparent; }
 #unlock-examples .unlock-pattern { font-size: 30px; gap: 5px; }
 
 #planning[data-unlock-cues] { --unlock-chip-space: 25px; }
-#planning[data-unlock-cues]:has(#locked-die:not([hidden])) { padding-block-start: var(--unlock-chip-space); }
+#planning[data-unlock-cues]:has(#locked-die .unlock-chip) { padding-block-start: var(--unlock-chip-space); }
 #planning[data-unlock-cues]:has(#thumb-items:not([hidden])) { padding-block-start: 0; }
-#planning[data-unlock-cues]:has(#thumb-items:not([hidden])) .pool:has(#locked-die:not([hidden])) { margin-block-start: var(--unlock-chip-space); }
-#planning[data-unlock-cues]:has(#extra-reroll.unlock-hint, #extra-reroll .unlock-chip) .controls { padding-block-start: var(--unlock-chip-space); }
+#planning[data-unlock-cues]:has(#thumb-items:not([hidden])) .pool:has(#locked-die .unlock-chip) { margin-block-start: var(--unlock-chip-space); }
+#planning[data-unlock-cues]:has(#extra-reroll .unlock-chip) .controls { padding-block-start: var(--unlock-chip-space); }
 @media (max-width: 560px) and (max-height: 620px) {
   [data-screen='battle'] #battle:has(#planning[data-unlock-cues]:not([hidden])) {
     align-self: stretch;
@@ -2380,7 +2381,7 @@ main[data-screen='defeat'] {
 
 
 @media (max-width: 560px) {
-  main { block-size: calc(100dvh - var(--page-end)); }
+  main { block-size: calc(var(--page-height) - var(--page-top) - var(--page-end)); }
   .masthead { min-block-size: 44px; }
   .run-status { min-inline-size: 0; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
   .inventory-strip { flex: none; }
@@ -2405,20 +2406,57 @@ main[data-screen='defeat'] {
   .perk-name { font-size: .96rem; }
   .perk-description { font-size: .83rem; }
 
-  body:has(main[data-screen='battle']) { --page-end: 12px; }
+  body:has(main[data-screen='battle']) {
+    --page-height: min(100dvh, var(--visible-height, 100dvh));
+    --page-margin: 12px;
+  }
   main[data-screen='battle'] { --battle-header: 44px; }
-  [data-screen='battle'] :is(.masthead, .header-tools, .run-status) { gap: 4px; }
-  [data-screen='battle'] .run-status { flex-wrap: nowrap; }
+  [data-screen='battle'] :is(.masthead, .header-tools) { gap: 4px; }
+  [data-screen='battle'] .run-status { flex-wrap: nowrap; gap: 7px; }
+  [data-screen='battle'] .header-tools { padding-inline-start: 4px; border-inline-start: 1px solid #867767; }
   #companion-flight { max-width: 32px; }
-  #planning { gap: 6px; }
+  #planning {
+    --thumb-width: 56px;
+    grid-template-areas: 'pool' 'slots' 'actions';
+    gap: 6px;
+  }
+  #planning:has(#thumb-items:not([hidden]) > :nth-child(2)) { grid-template-areas: 'items' 'pool' 'slots' 'actions'; }
+  #planning .pool { grid-area: pool; }
+  #planning .slots { grid-area: slots; }
+  #planning .controls { grid-area: actions; }
+  #planning:has(#thumb-items:not([hidden]) > :only-child) .pool { grid-template-columns: var(--thumb-width) minmax(0, 1fr) 32px; }
+  #planning:has(#thumb-items:not([hidden]) > :only-child) #pool-help { visibility: hidden; }
+  #planning :is(.pool-return, #assign-pool) { inline-size: min(100%, 44px); }
+  #planning #thumb-items { grid-area: items; }
+  #planning #thumb-items:has(> :only-child) {
+    grid-area: pool;
+    z-index: 2;
+    align-self: end;
+    justify-self: start;
+    inline-size: var(--thumb-width);
+  }
+  #planning #thumb-items > button:only-child { flex-basis: 100%; min-inline-size: 0; padding-inline: 2px; }
+  #planning #thumb-items > button:only-child .thumb-effect { white-space: normal; }
   .pool, #pool-dice { gap: 4px; }
   .slots { gap: 8px; }
   .slot-target span { gap: 4px; }
   .slot-target strong { font-size: 1.5rem; }
   .slot .dice-row {
     justify-self: center;
-    inline-size: min(100%, 92px);
-    column-gap: 4px;
+    inline-size: 100%;
+    gap: 4px 3px;
+  }
+  [data-screen='battle'] #battle:has(> #planning:not([hidden])) {
+    align-self: stretch;
+    grid-template-rows: minmax(var(--compact-arena-min, 124px), 1fr) auto;
+    grid-auto-rows: auto;
+    gap: 8px;
+  }
+  [data-screen='battle'] #battle:has(> #planning:not([hidden])) .encounter { block-size: auto; }
+  [data-screen='battle'] #battle:has(> #planning:not([hidden])) .encounter:not(.upper-field) {
+    --arena-footer: 62px;
+    --vital-offset: 8px;
+    --hit-order-offset: 47px;
   }
 
   #counter-panel { min-block-size: 0; padding: 6px; gap: 4px; }
@@ -2443,17 +2481,24 @@ main[data-screen='defeat'] {
   .artifact-option { gap: 8px; margin-block-end: 8px; font-size: .82rem; }
 }
 
+@media (max-width: 560px) and (orientation: portrait) and (display-mode: browser) {
+  [data-iphone-floating-toolbar] body:has(main[data-screen='battle']) {
+    /* Floating Safari chrome can cover the viewport without resizing it.
+       Reserve what the visual viewport has not already excluded. */
+    --toolbar-clearance: calc(84px - max(0px, 100dvh - var(--visible-height, 100dvh)));
+  }
+}
+
 @media (max-width: 360px) {
   [data-screen='battle'] .masthead { margin-inline: -15px; gap: 2px; }
-  [data-screen='battle'] :is(.run-status, .header-tools) { gap: 2px; }
+  [data-screen='battle'] .header-tools { gap: 2px; }
+  [data-screen='battle'] .run-status { gap: 4px; }
   [data-screen='battle'] .run-status { font-size: .75rem; }
   [data-screen='battle'] .run-status > span { gap: 2px; }
   [data-screen='battle'] .run-status > span > .icon { font-size: .64rem; }
   [data-screen='battle'] #run-coins:not([hidden]) { margin-inline-end: 2px; padding-inline-end: 2px; }
   [data-screen='battle'] .header-tools .icon-button { width: 32px; }
-  [data-screen='battle'] #active-perk { flex: none; font-size: .67rem; }
-  [data-screen='battle'] #active-perk :is(.pixel-icon, .icon, strong) { display: none; }
-  [data-screen='battle'] .active-perk-name { overflow: visible; }
+  [data-screen='battle'] #active-perk { flex: none; min-inline-size: 30px; }
 }
 
 @media (max-height: 520px) {
@@ -2473,8 +2518,6 @@ main[data-screen='defeat'] {
 
   [data-screen='battle'] .encounter { block-size: auto; }
 
-  /* Reserve both rows of dice while assigning and keep the field steady during a counter. */
-  [data-screen='battle'] .slot .dice-row { min-block-size: 100px; }
   [data-screen='battle'] #planning[hidden] {
     display: grid !important;
     visibility: hidden;
@@ -2715,7 +2758,6 @@ main[data-screen='defeat'] {
   .upper-hp .icon { inline-size: 10px; block-size: 10px; }
   .upper-preview { min-block-size: 12px; }
   .upper-field ~ #planning .slot .dice-row {
-    flex-wrap: nowrap;
     inline-size: 100%;
     column-gap: 1px;
   }

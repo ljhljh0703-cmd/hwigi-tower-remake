@@ -15,7 +15,7 @@ export type DropZone = 'pool' | Slot
 
 interface DiceInput {
   select: (source: 'keyboard' | 'pointer') => void
-  lift: () => { indices: number[]; faces: { label: string; companion: boolean }[] }
+  lift: () => { indices: number[]; faces: { label: string; companion: boolean }[]; targets: DropZone[] }
   drop: (indices: number[], zone: DropZone) => void
 }
 
@@ -25,6 +25,7 @@ interface Drag {
   y: number
   payload?: ReturnType<DiceInput['lift']>
   preview?: HTMLDivElement
+  zones?: HTMLElement[]
   target: HTMLElement | null
 }
 
@@ -38,6 +39,7 @@ export function bindDiceInput(button: HTMLButtonElement, input: DiceInput) {
 
   function finish() {
     drag?.target?.classList.remove('drop-active')
+    drag?.zones?.forEach(zone => zone.classList.remove('drop-ready'))
     drag?.preview?.remove()
     drag = undefined
   }
@@ -62,6 +64,11 @@ export function bindDiceInput(button: HTMLButtonElement, input: DiceInput) {
       if (distance < 7) return
 
       drag.payload = input.lift()
+      if (!drag.payload.targets.length) return
+      const planning = button.closest('#planning')
+      drag.zones = Array.from(planning?.querySelectorAll<HTMLElement>('[data-dice-zone]') ?? [])
+        .filter(zone => drag?.payload?.targets.some(target => target === zone.dataset.diceZone))
+      drag.zones.forEach(zone => zone.classList.add('drop-ready'))
       drag.preview = document.createElement('div')
       drag.preview.className = 'dice-drag-preview'
       drag.preview.setAttribute('aria-hidden', 'true')
@@ -78,7 +85,8 @@ export function bindDiceInput(button: HTMLButtonElement, input: DiceInput) {
     drag.preview.style.left = `${Math.max(4, left)}px`
     drag.preview.style.top = `${Math.max(4, top)}px`
 
-    const target = zoneAt(event)
+    const zone = zoneAt(event)
+    const target = zone && drag.zones?.includes(zone) ? zone : null
     if (target !== drag.target) {
       drag.target?.classList.remove('drop-active')
       drag.target = target
@@ -90,7 +98,8 @@ export function bindDiceInput(button: HTMLButtonElement, input: DiceInput) {
     if (drag?.pointerId !== event.pointerId) return
     const payload = drag.payload
     const hit = document.elementFromPoint(event.clientX, event.clientY)
-    const zone = hit?.closest<HTMLElement>('[data-dice-zone]')?.dataset.diceZone
+    const target = hit?.closest<HTMLElement>('[data-dice-zone]')
+    const zone = target && drag.zones?.includes(target) ? target.dataset.diceZone : undefined
     finish()
     if (payload && (zone === 'pool' || zone === 'attack' || zone === 'guard')) {
       input.drop(payload.indices, zone)

@@ -298,6 +298,15 @@ function interruptDiceFeedback() {
 }
 window.addEventListener('resize', interruptDiceFeedback)
 window.visualViewport?.addEventListener('resize', interruptDiceFeedback)
+const viewport = window.visualViewport
+const root = document.documentElement
+const iphoneSafariVersion = /\biPhone\b.*\bVersion\/(\d+).*\bSafari\//.exec(navigator.userAgent)
+root.toggleAttribute('data-iphone-floating-toolbar', Number(iphoneSafariVersion?.[1]) >= 26)
+function updateVisibleHeight() {
+  if (viewport?.scale === 1) root.style.setProperty('--visible-height', `${Math.floor(viewport.height)}px`)
+}
+updateVisibleHeight()
+viewport?.addEventListener('resize', updateVisibleHeight)
 let turnSignals = new AbortController()
 const selected = new Set<number>()
 const roulette = new CounterRoulette(ui.counterPanel, ui.counter)
@@ -617,7 +626,15 @@ const diceButtons = Array.from({ length: DIE_COUNT + 1 }, (_, index) => {
         label: mechanic?.kind === 'seal' && battle.dice[die] === mechanic.value ? '봉인' : String(battle.dice[die]),
         companion: die === companionDieIndex(battle),
       })) : []
-      return { indices, faces }
+      const available = battle?.phase === 'assign' && !ui.guide.open && !exchangeBusy && !stopDiceMotion && !battle.loot?.reserveRoll
+      const targets: DropZone[] = []
+      if (available) {
+        if (indices.some((die) => battle.slots[die] !== null)) targets.push('pool')
+        for (const slot of combatSlots) {
+          if (indices.every((die) => canPlaceMetaDie(battle, die, slot))) targets.push(slot)
+        }
+      }
+      return { indices, faces, targets }
     },
     drop: (indices, zone) => place(indices, zone),
   })

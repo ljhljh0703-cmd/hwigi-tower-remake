@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { openPriestBattle, priestBattle } from './ios-fit-fixture.mjs'
 
 test('두 주사위를 화면 끝으로 끌어도 이미지와 눈이 남고 방어에 함께 놓인다', async ({ page }) => {
   await page.goto(new URL('?seed=10', process.env.HWIGI_SMOKE_URL).href)
@@ -32,4 +33,26 @@ test('두 주사위를 화면 끝으로 끌어도 이미지와 눈이 남고 방
   await expect(ghost).toHaveCount(0)
   await expect(page.locator('#guard-total')).toHaveText('9')
   await expect(page.locator('#guard-dice .die-face')).toHaveText(['6', '3'])
+})
+
+test('drag outlines only show permitted drop targets while holding a die', async ({ page }) => {
+  const fixture = priestBattle({ dice: [6, 4, 4], perk: { kind: 'charge-roll' }, rerolled: true, metaTurn: { chargeDie: 0 } },
+    [], { generation: 0, pool: [7], opened: [] })
+  await openPriestBattle(page, process.env.HWIGI_SMOKE_URL, { fixture })
+  const attack = page.locator('.slot[data-dice-zone="attack"]')
+  const guard = page.locator('.slot[data-dice-zone="guard"]')
+  const die = page.locator('#die-0')
+  await die.tap()
+  await expect(attack).toHaveCSS('outline-style', 'none')
+  await expect(guard).toHaveCSS('outline-style', 'none')
+  const { x, y, width, height } = await die.boundingBox()
+  const target = await guard.boundingBox()
+  await page.mouse.move(x + width / 2, y + height / 2)
+  await page.mouse.down()
+  await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2, { steps: 4 })
+  await expect(attack).toHaveCSS('outline-style', 'dashed')
+  await expect(guard).toHaveCSS('outline-style', 'none')
+  await page.mouse.up()
+  await expect(attack).toHaveCSS('outline-style', 'none')
+  await expect(page.locator('#pool-dice #die-0')).toBeVisible()
 })

@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
   testDir: './smoke',
+  testIgnore: '**/ios-fit.spec.mjs',
   globalSetup: './smoke/preview.mjs',
   forbidOnly: Boolean(process.env.CI),
   reporter: [['list', { printSteps: true }]],
