@@ -71,6 +71,18 @@ function suctionPath({ x, y }: Point, to: Point, lean: number): Keyframe[] {
   ]
 }
 
+function placementPath(from: Point, to: Point): Keyframe[] {
+  const dx = to.x - from.x
+  const dy = to.y - from.y
+  return [
+    pose(0, from.x, from.y, 0, 1, 1, 'cubic-bezier(.48,0,.79,.67)'),
+    pose(.22, from.x + dx * .1, from.y + dy * .1, 0, 1, 1, 'cubic-bezier(.49,0,.79,.59)'),
+    pose(.65, from.x + dx * .7, from.y + dy * .7, 0, 1, 1, 'cubic-bezier(.27,0,.52,1)'),
+    pose(.87, to.x, to.y + 1, 0, 1, 1, 'ease-out'),
+    pose(1, to.x, to.y, 0),
+  ]
+}
+
 function effect(className: string) {
   const element = document.createElement('span')
   element.className = className
@@ -177,7 +189,7 @@ export function playPlacementMotion(planning: HTMLElement, dice: readonly Placed
     face.textContent = String(value)
     layer.append(wrapper)
     button.classList.add('die-placing')
-    const path = suctionPath(from, destinations[index], leans[index])
+    const path = placementPath(from, destinations[index])
     return playSuction(wrapper, ego, path, suctionDelays[index], run, 'both')
   })
   void Promise.all(finished).then(finish, cleanUp)

@@ -614,9 +614,24 @@ const diceButtons = Array.from({ length: DIE_COUNT + 1 }, (_, index) => {
         return
       }
       if (!ascent) return
-      if (!selected.delete(index)) selected.add(index)
+      const picked = !selected.delete(index)
+      if (picked) selected.add(index)
       saveCurrent()
       refreshSelection(ascent)
+      if (!picked || document.hidden) return
+
+      sound.play('tap', 1.28, .16, .055)
+      if (reducedMotion()) return
+      button.animate([
+        { transform: 'translateX(0)' },
+        { transform: 'translateX(2.5px)' },
+        { transform: 'translateX(-2.5px)' },
+        { transform: 'translateX(1.5px)' },
+        { transform: 'translateX(0)' },
+      ], { duration: 150, id: 'die-selection' })
+      if (source === 'pointer' && settings.vibration && matchMedia('(pointer: coarse)').matches) {
+        try { navigator.vibrate?.(12) } catch { /* Device policy can reject haptics. */ }
+      }
     },
     lift: () => {
       const indices = selected.has(index) ? [...selected].sort((a, b) => a - b) : [index]
@@ -761,8 +776,10 @@ function refreshDice(battle: YachtBattle, { attack, guard }: SlotTotals, unlocks
     const sealed = mechanic?.kind === 'seal' && value === mechanic.value
     const oathFace = battle.perk?.kind === 'oath' && !sealed && value % 2 === Number(battle.perk.parity === 'odd')
     const picked = selected.has(index)
+    if (!picked && button.getAttribute('aria-pressed') === 'true') {
+      button.getAnimations().find(animation => animation.id === 'die-selection')?.cancel()
+    }
     const indicators = [
-      picked && icon('map-check'),
       fixed && icon(fixed),
       sealed && icon('seal'),
       oathFace && icon(parityIcons[value % 2 ? 'odd' : 'even']),
@@ -2638,7 +2655,7 @@ function place(indices: readonly number[], zone: DropZone) {
   const moved = indices.filter((index) => battle.slots[index] !== before.slots[index])
   const seat = () => {
     sound.contact(slot ? 'dice-place' : 'seat', slot ? 1 : 1.25, slot ? .19 : .13)
-    feel.pulse(ui.dice[zone], slot ? 2 : -2)
+    feel.pulse(ui.dice[zone])
   }
   const scene = ui.planning.getBoundingClientRect()
   const ego = companionDieIndex(battle)
@@ -2747,9 +2764,9 @@ function claimReward(choice: RewardChoice) {
       const node = feel.layer(seat, 'socket', itemIcon(REWARD_CARDS[replacement ?? choice].icon))
       const latch = () => {
         node.innerHTML = itemIcon(REWARD_CARDS[choice].icon)
-        feel.animate(node, [{ transform: 'translateY(-7px)' }, { transform: 'translateY(2px) scaleY(.89)' }], 48, () => {
+        feel.animate(node, [{ transform: 'translateY(-7px)' }, { transform: 'translateY(2px)', filter: 'brightness(1.2)' }], 48, () => {
           sound.play('latch')
-          feel.animate(node, [{ transform: 'translateY(2px) scaleY(.89)' }, { transform: 'none', opacity: 1 }, { opacity: 0 }], 132,
+          feel.animate(node, [{ transform: 'translateY(2px)', filter: 'brightness(1.2)' }, { transform: 'none', opacity: 1 }, { opacity: 0 }], 132,
             () => feel.release(node))
         })
       }

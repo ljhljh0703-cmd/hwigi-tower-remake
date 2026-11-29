@@ -21,7 +21,6 @@
   --rust: #98493e;
   --stone-base: url('/art/ui/panels/stone-base.png');
   --stone-selected: url('/art/ui/panels/stone-selected.png');
-  --stone-pressed: url('/art/ui/panels/stone-pressed.png');
   --companion-face: #40536d;
   --companion-edge: #9db4d2;
   --grain: repeating-linear-gradient(112deg, #fff1 0 1px, transparent 1px 6px, #0001 6px 7px, transparent 7px 13px);
@@ -279,14 +278,14 @@ button {
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 100ms, scale 90ms, filter 100ms;
+  transition: background-color 100ms, filter 100ms;
 }
 
 @media (hover: hover) {
   button:not(:disabled):hover { filter: brightness(1.15); }
 }
 
-button:not(:disabled):active { scale: .9; }
+button:not(:disabled):active { filter: brightness(.86); }
 button:focus-visible { outline: 2px solid #f1f0ee; outline-offset: 2px; }
 
 button:disabled {
@@ -313,12 +312,6 @@ button:disabled {
 
 :is(.reward-card, #reward-strip button, #artifact-strip button)[aria-pressed='true'] {
   --stone-frame: var(--stone-selected);
-}
-
-:is(.lobby-start, .perk-choice, .reward-card, .reward-actions button, .settings-list button,
-    .controls button:not(.unlock-hint), #climb-again, #reward-strip button, #artifact-strip button,
-    #boss-relic-slot button):enabled:active {
-  --stone-frame: var(--stone-pressed);
 }
 
 [data-screen='perks'] { gap: 8px; }
@@ -389,7 +382,6 @@ button:disabled {
 .perk-name { font-size: 1rem; font-weight: 750; }
 .perk-description { color: #d8d3c6; font-size: .89rem; font-weight: 500; line-height: 1.42; }
 .perk-back { grid-column: 1 / -1; justify-self: start; min-inline-size: 44px; }
-.perk-choice:not(:disabled):active, .fork-card:not(:disabled):active { scale: none; }
 
 #battle { display: grid; gap: 16px; }
 main[data-screen='battle'] {
@@ -763,7 +755,6 @@ main[data-screen='battle'] {
   color: #fff4e4;
 }
 .reward-card:focus-visible { outline-offset: 2px; }
-.reward-card:not(:disabled):active { scale: none; }
 @media (min-width: 192px) and (min-height: 229px) {
   .reward-card .pixel-icon { inline-size: 48px; block-size: 48px; }
 }
@@ -1609,8 +1600,10 @@ meter[data-empty] + .hp-trail { display: none; }
 }
 
 .pool {
+  --pool-leading: 44px;
+  --pool-trailing: 44px;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  grid-template-columns: var(--pool-leading) minmax(0, 1fr) var(--pool-trailing);
   align-items: center;
   gap: 8px;
 }
@@ -1660,7 +1653,6 @@ meter[data-empty] + .hp-trail { display: none; }
 }
 
 .slot-target:not(:disabled):hover { background: var(--stone-face); }
-.slot-target:not(:disabled):active { scale: none; }
 .slot-target span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: .85rem; }
 #guard-exact { color: #efdb9c; font-size: .75rem; font-weight: 700; white-space: nowrap; }
 #guard-goal { color: #f0d4a2; font-size: .83rem; }
@@ -1699,7 +1691,7 @@ meter[data-empty] + .hp-trail { display: none; }
   justify-content: center;
   align-items: center;
   min-block-size: 44px;
-  gap: 8px;
+  gap: 15px;
 }
 
 .die-seat {
@@ -1722,8 +1714,23 @@ meter[data-empty] + .hp-trail { display: none; }
   user-select: none;
 }
 
-button.die:is(:hover, :active):not(:disabled) { filter: none; scale: none; }
+button.die:is(:hover, :active):not(:disabled) { filter: none; }
 button.die:disabled { background: transparent; }
+button.die[aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  z-index: 1;
+  pointer-events: none;
+  border: 2px solid #ffe3a1;
+  border-radius: 9px;
+  box-shadow: 0 0 7px #ffba5c55;
+  animation: die-selection-glow 1.8s ease-in-out infinite alternate;
+}
+@keyframes die-selection-glow {
+  to { box-shadow: 0 0 11px #ffba5c99; }
+}
+[data-reduced-motion='true'] button.die[aria-pressed='true']::before { animation: none; }
 
 .die-face {
   display: grid;
@@ -1742,7 +1749,6 @@ button.die:disabled { background: transparent; }
   background-image: url('/art/ui/combat-controls/ego.png');
   color: #f4ebd8;
 }
-.die:is(:active, [aria-pressed='true']) .die-face { background-position: center bottom; }
 
 .die-indicators {
   position: absolute;
@@ -1817,6 +1823,7 @@ button.die:disabled { background: transparent; }
 
 #locked-die { display: grid; place-content: center; justify-items: center; order: 1; cursor: help; }
 #locked-die .companion-closed { inline-size: 20px; block-size: 20px; }
+#locked-die .unlock-chip { inset-block-end: calc(100% + 7px); }
 #locked-die:focus-visible { outline: 2px solid #f1f0ee; }
 .unlock-help { position: absolute; inset: auto 3px 3px auto; display: grid; place-items: center; pointer-events: none; }
 #locked-die .unlock-help, #extra-reroll .unlock-help .icon { inline-size: 12px; block-size: 12px; }
@@ -1841,9 +1848,9 @@ button.die:disabled { background: transparent; }
 #unlock-examples .unlock-pattern { font-size: 30px; gap: 5px; }
 
 #planning[data-unlock-cues] { --unlock-chip-space: 25px; }
-#planning[data-unlock-cues]:has(#locked-die .unlock-chip) { padding-block-start: var(--unlock-chip-space); }
+#planning[data-unlock-cues]:has(#locked-die .unlock-chip) { padding-block-start: calc(var(--unlock-chip-space) + 6px); }
 #planning[data-unlock-cues]:has(#thumb-items:not([hidden])) { padding-block-start: 0; }
-#planning[data-unlock-cues]:has(#thumb-items:not([hidden])) .pool:has(#locked-die .unlock-chip) { margin-block-start: var(--unlock-chip-space); }
+#planning[data-unlock-cues]:has(#thumb-items:not([hidden])) .pool:has(#locked-die .unlock-chip) { margin-block-start: calc(var(--unlock-chip-space) + 6px); }
 #planning[data-unlock-cues]:has(#extra-reroll .unlock-chip) .controls { padding-block-start: var(--unlock-chip-space); }
 @media (max-width: 560px) and (max-height: 620px) {
   [data-screen='battle'] #battle:has(#planning[data-unlock-cues]:not([hidden])) {
@@ -2041,7 +2048,6 @@ button.die:disabled { background: transparent; }
   background: transparent;
   image-rendering: pixelated;
 }
-#planning :is(#reroll, #extra-reroll):active:enabled { --reroll-art: url('/art/ui/combat-controls/reroll-pressed.png'); }
 #planning :is(#reroll, #extra-reroll):disabled { --reroll-art: url('/art/ui/combat-controls/reroll-disabled.png'); }
 #extra-reroll .icon { width: 1.45em; height: 1.45em; }
 #extra-reroll.unlock-hint > .icon:nth-child(2) { inline-size: .95em; }
@@ -2055,7 +2061,6 @@ button.die:disabled { background: transparent; }
   color: #fff3df;
   image-rendering: auto;
 }
-#planning #resolve:enabled:active, #counter-panel #counter:enabled:active { background-position: center center; scale: none; }
 #planning #resolve:disabled, #planning[inert] #resolve, #counter-panel #counter:disabled { background-position: center bottom; }
 #reroll-count, #reroll-count > span { display: inline-flex; align-items: center; gap: 4px; }
 #reroll-count > span + span { margin-inline-start: 4px; }
@@ -2436,7 +2441,10 @@ main[data-screen='defeat'] {
   #planning .pool { grid-area: pool; }
   #planning .slots { grid-area: slots; }
   #planning .controls { grid-area: actions; }
-  #planning:has(#thumb-items:not([hidden]) > :only-child) .pool { grid-template-columns: var(--thumb-width) minmax(0, 1fr) 32px; }
+  #planning:has(#thumb-items:not([hidden]) > :only-child) .pool {
+    --pool-leading: var(--thumb-width);
+    --pool-trailing: 32px;
+  }
   #planning:has(#thumb-items:not([hidden]) > :only-child) #pool-help { visibility: hidden; }
   #planning :is(.pool-return, #assign-pool) { inline-size: min(100%, 44px); }
   #planning #thumb-items { grid-area: items; }
@@ -2449,14 +2457,14 @@ main[data-screen='defeat'] {
   }
   #planning #thumb-items > button:only-child { flex-basis: 100%; min-inline-size: 0; padding-inline: 2px; }
   #planning #thumb-items > button:only-child .thumb-effect { white-space: normal; }
-  .pool, #pool-dice { gap: 4px; }
+  .pool { gap: 4px; }
   .slots { gap: 8px; }
   .slot-target span { gap: 4px; }
   .slot-target strong { font-size: 1.5rem; }
   .slot .dice-row {
     justify-self: center;
     inline-size: 100%;
-    gap: 4px 3px;
+    padding-inline: 6px;
   }
   [data-screen='battle'] #battle:has(> #planning:not([hidden]), > .encounter .counter-over-field:not([hidden])) {
     align-self: stretch;
@@ -2599,7 +2607,6 @@ main[data-screen='defeat'] {
 [data-reduced-motion='true'] .counter-over-field .roulette-stage::after,
 [data-reduced-motion='true'] .counter-over-field .roulette-pointer { animation: none; }
 [data-reduced-motion='true'] button { transition: none; }
-[data-reduced-motion='true'] button:not(:disabled):active { scale: none; }
 [data-reduced-motion='true'] :is(.unlock-ready, #unlock-reveal, .companion-reveal .companion-tile, #companion-flight) { animation: none; }
 [data-reduced-motion='true'] :is(.damage-number, #parry-cue span) { animation: none; }
 [data-reduced-motion='true'] .guard-amount { animation: none; }
@@ -2775,10 +2782,15 @@ main[data-screen='defeat'] {
   .upper-hp > small { font-size: 9px; }
   .upper-hp .icon { inline-size: 10px; block-size: 10px; }
   .upper-preview { min-block-size: 12px; }
-  .upper-field ~ #planning .slot .dice-row {
-    inline-size: 100%;
-    column-gap: 1px;
+}
+
+@media (max-width: 360px) {
+  /* Four visible pool dice leave no assigned die to return. */
+  #planning .pool:has(#pool-dice > :nth-child(4 of .die:not([hidden]))) {
+    grid-template-columns: var(--pool-leading) minmax(0, 1fr);
   }
+  #planning .pool:has(#pool-dice > :nth-child(4 of .die:not([hidden]))) .pool-return { display: none; }
+  .slot .die-seat { flex-basis: 32px; background-size: 32px; }
 }
 
 #new-unlock {
@@ -2904,7 +2916,6 @@ main[data-screen='defeat'] {
   [data-screen='battle'] #planning .slot-target { min-block-size: clamp(46px, 6dvh, 64px); }
   [data-screen='battle'] #planning .slot-target span { font-size: clamp(1rem, 1.15vw, 1.25rem); }
   [data-screen='battle'] #planning .slot strong { font-size: clamp(2rem, 2.7vw, 3rem); }
-  [data-screen='battle'] #planning .dice-row { gap: clamp(7px, .75vw, 12px); }
   [data-screen='battle'] #planning .slot .dice-row {
     display: grid;
     grid-template-columns: repeat(2, var(--desk-die));

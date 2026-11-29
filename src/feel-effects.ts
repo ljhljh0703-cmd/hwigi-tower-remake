@@ -50,7 +50,7 @@ export class FeelEffects {
     this.layers.delete(node)
   }
 
-  pulse(node: HTMLElement, depth = 2) {
-    this.animate(node, [{ transform: 'translateY(0)' }, { transform: 'translateY(' + depth + 'px) scaleY(.94)' }, { transform: 'none' }], 115)
+  pulse(node: HTMLElement) {
+    this.animate(node, [{ filter: 'brightness(1)' }, { filter: 'brightness(1.2)' }, { filter: 'brightness(1)' }], 115)
   }
 }
