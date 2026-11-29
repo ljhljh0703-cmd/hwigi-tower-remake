@@ -1,0 +1,27 @@
+{
+  "pivot": [
+    36,
+    57
+  ],
+  "swordTip": [
+    81,
+    50
+  ],
+  "attackTopPad": 0,
+  "stepSwordTip": [
+    63,
+    2
+  ],
+  "descendSwordTip": [
+    79,
+    25
+  ],
+  "poolGuard": [
+    63,
+    32
+  ],
+  "poolHit": [
+    40,
+    28
+  ]
+}

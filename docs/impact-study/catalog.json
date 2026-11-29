@@ -1,0 +1,178 @@
+[
+  {
+    "id": "trail-forward",
+    "game": "GDQuest의 Godot 2D 검 실험",
+    "source": "Nathan · Juicing up your game attacks",
+    "url": "https://www.gdquest.com/library/juicy_attack/#the-attack-animation",
+    "anchor": "The attack animation의 전방 휘두르기 영상과 바로 아래 Animating the enemy reaction",
+    "observation": "검을 한 프레임 뒤로 당기고 전방 스윙에만 고정 스미어 한 장을 보인다. 휘두르기 끝은 감속하고, 맞은 허수아비의 회전과 흰 점멸은 별도 연출이다.",
+    "transfer": "검의 빠른 구간은 지나간 날의 방향으로 그리고, 실제 접촉은 슬라임 쪽 반응으로 따로 표시한다.",
+    "failure": "검을 거두는데 잔상이 재점화되거나, 공격 동작만 보고 피해가 생긴 것처럼 보이면 보류한다.",
+    "group": "trace"
+  },
+  {
+    "id": "trail-silhouette",
+    "game": "Absolum",
+    "source": "아트 디렉터 Maxime Mary · PC Gamer 제작자 인터뷰",
+    "url": "https://www.pcgamer.com/games/action/absolum-interview-how-the-beat-em-ups-developers-created-four-fabulous-characters/",
+    "anchor": "readability 질문과 animation tricks 질문에 대한 Mary의 답. 무기를 든 준비와 지면에 내리찍은 자세 예시.",
+    "observation": "빠르게 두 위치를 오가는 팔·다리의 모양을 늘여 동작을 잇는다. 무기를 든 실루엣과 내리친 실루엣의 차이를 확보하고, 짙은 윤곽은 조작 캐릭터와 상호작용 대상에 집중한다.",
+    "transfer": "실루엣을 손본다면 빠르게 지나가는 팔·칼의 면에 집중한다. 얼굴, 망토, 버틴 발의 외형은 유지한다.",
+    "failure": "검사 몸 전체가 늘어나거나 섬광 뒤에서 올려막기가 웅크린 피격처럼 보이면 기준본으로 돌아간다.",
+    "group": "trace"
+  },
+  {
+    "id": "trail-ghost",
+    "game": "Celeste",
+    "source": "제작진 공개 Player.cs의 DashUpdate·DashCoroutine",
+    "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L3301-L3355",
+    "anchor": "DashCoroutine의 SlashFx.Burst, CreateTrail, dashTrailTimer = .08f와 yield return DashTime 다음의 CreateTrail. DashUpdate의 timer 만료 분기.",
+    "observation": "대시 방향을 정한 뒤 최초 이동 잔상과 이후 잔상을 나누고 중간 잔상을 0.08초 뒤에 예약한다. 끝에서도 잔상을 한 번 생성한다. 값은 이동 연출의 시계다.",
+    "transfer": "잔상이 알려 줄 대상이 몸의 이동인지 칼의 회전인지 먼저 선택한다. 회귀탑의 제자리 검격에는 지나간 칼날만 남기는 실험이 맞다.",
+    "failure": "잔상 때문에 앞으로 이동했다거나 분신이 추가 공격한 것처럼 읽히면 범위와 개수를 줄인다.",
+    "group": "trace"
+  },
+  {
+    "id": "trail-keyframe",
+    "game": "Pixelblog 56 · 픽셀 검·창·해머 연구",
+    "source": "픽셀 작가 Raymond Schlitter · Top Down Character Attack Animation",
+    "url": "https://www.slynyrd.com/blog/2025/5/23/pixelblog-56-top-down-character-attack-animation",
+    "anchor": "Motion Breakdown의 Smear와 Follow Through, Sword와 Hammer 그림 아래 프레임표",
+    "observation": "작가의 검 예제는 6장에 400ms다. 빠른 스윙은 50ms짜리 세 장으로 연결하고, 마지막까지 뻗는 포즈는 스미어 없이 1px 더 진행해 잡아 둔다. 해머 예제에는 지면 접촉 후 반동 한 장과 흔들림이 있다.",
+    "transfer": "전장을 훑는 검 자국과 칼이 어디서 멈췄는지 보여 주는 깨끗한 마지막 컷을 분리한다. 재질이 무거운 몬스터를 만들 때 해머의 반동 사례를 다시 쓴다.",
+    "failure": "회수까지 궤적이 남아 다음 칼질처럼 보이거나 모든 재질이 같은 무게로 느껴지면 배제한다. 원작 예제의 밀리초는 회귀탑의 권장 수치로 이전하지 않는다.",
+    "group": "trace"
+  },
+  {
+    "id": "trail-target",
+    "game": "Shovel Knight: Specter of Torment",
+    "source": "Yacht Club Games · Specter Knight Mobility Design",
+    "url": "https://www.yachtclubgames.com/blog/specter-knight-mobility-design/",
+    "anchor": "Regular Attacks의 slash 그림과 Context Insensitivity의 변경 전후. Dash Dashin’ Away의 nobounce·somebounce·bounce 비교.",
+    "observation": "제작팀은 큰 낫의 애니메이션을 작은 공격 판정에 맞췄다. 대시 베기의 방향은 캐릭터 포즈만 바꿨을 때 플레이어가 놓쳐 대상 위에 방향 표시를 추가했다. 처음에는 접촉 후 반동이 없어 겹쳤고 과한 반동은 다음 공격을 방해했다.",
+    "transfer": "검 앞끝과 실제 타점을 나란히 확인하고, 정확 방어의 보상은 모션을 보던 시선이 도착하는 촉수 끝에 둔다.",
+    "failure": "무기 흔적이 닿은 것처럼 보이는 데 판정이 없거나 촉수가 기절해 다음 타를 못 할 것처럼 읽히면 길이·반동을 줄인다.",
+    "group": "contact"
+  },
+  {
+    "id": "trail-hit-miss",
+    "game": "The Battle for Wesnoth 1.18 · Fencer",
+    "source": "Wesnoth 개발팀의 실제 유닛 애니메이션 설정",
+    "url": "https://github.com/wesnoth/wesnoth/blob/1.18/data/core/units/humans/Loyalist_Fencer.cfg#L39-L81",
+    "anchor": "[defend]의 hits=miss, [1,2,1] 셀 순서, hits=hit,kill 필터, [attack_anim]의 HIT_AND_MISS",
+    "observation": "빗맞으면 회피 셀을 1→2→1로 83·83·85ms 보여 준다. 적중·격파는 별도 방어 그림과 피격음 분기를 쓴다. 공격자는 검 휘두르기의 소리도 적중·빗맞음에 맞춰 고른다.",
+    "transfer": "같은 공격자 동작을 재사용해도 결과를 받은 배우의 반응으로 구별할 수 있다. 회귀탑에서는 일반 방어·정확 방어·직접 피격을 같은 조건에서 대조한다.",
+    "failure": "공격자가 검을 휘둘렀다는 이유로 방어 성공 소리나 타점 섬광이 나오는 경우, 효과의 소유자와 실제 판정 호출부를 다시 본다.",
+    "group": "contact"
+  },
+  {
+    "id": "camera-envelope",
+    "group": "camera",
+    "game": "Mantis 카메라 시연",
+    "source": "Squirrel Eiserloh · GDC 발표 슬라이드",
+    "url": "https://media.gdcvault.com/gdc2016/Presentations/Eiserloh_Squirrel_JuicingYourCameras.pdf",
+    "anchor": "Camera shake (demo: Mantis trauma). 이어지는 2D 회전·이동 비교.",
+    "observation": "충격 시 0~1 범위의 값을 올리고 시간에 따라 낮춘다. 값의 제곱 또는 세제곱을 이동량에 쓰므로 작은 충격과 큰 충격이 서로 다른 크기로 보인다.",
+    "transfer": "강약 곡선은 기존 회귀탑에도 있다. 실험에서는 검격 한 번의 첫 이동 방향과 원점으로 돌아오는 모양만 바꿔 본다.",
+    "failure": "두 번째 타격 전에 원점이 흐려지거나 버튼·체력 표시까지 밀리면 카메라의 범위와 복귀부터 수정한다."
+  },
+  {
+    "id": "camera-edge",
+    "group": "camera",
+    "game": "쇼벨 나이트 · 스펙터 오브 토먼트",
+    "source": "Yacht Club Games · 레벨 디자인 해설",
+    "url": "https://www.yachtclubgames.com/blog/specter-of-torment-level-design-deep-dive-4-5/",
+    "anchor": "Stranded Ship 방 이미지. buffer space를 찾으면 흔든 화면 끝에서 절벽이 잘린 예가 나온다.",
+    "observation": "화면이 크게 흔들리는 방마다 화면 밖까지 한 타일의 배경을 더 그렸다. 개발팀은 빠진 벽이 화면 끝에서 끊기는 장면도 공개했다.",
+    "transfer": "노출 폭이 다른 320·390 화면에서 좌우 끝을 본다. 벽돌과 바닥이 배우와 함께 움직이는지, 빈 줄이나 겹친 경계가 생기는지 확인한다.",
+    "failure": "끝에 빈 줄이 보이면 흔들림 최대 이동량을 줄이거나 배경 여유분을 복구한다."
+  },
+  {
+    "id": "camera-vector",
+    "group": "camera",
+    "game": "셀레스트 · 대시",
+    "source": "Noel Berry · 공개 Player.cs",
+    "url": "https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs#L3297-L3306",
+    "anchor": "DashCoroutine의 DashDir 결정 직후 DirectionalShake(DashDir, .2f).",
+    "observation": "이동 방향을 방향성 흔들림 호출에 전달한다. 코드의 0.2초는 이 게임의 대시 값이다.",
+    "transfer": "검사가 때렸을 때와 직접 맞았을 때 전장의 첫 이동 방향을 실제 판정 대상으로부터 정한다.",
+    "failure": "헛스윙처럼 피해가 확정되지 않은 순간에 맞은 쪽의 충격까지 먼저 표시하면 발생 사건을 다시 연결한다."
+  },
+  {
+    "id": "freeze-smash",
+    "group": "contact",
+    "game": "슈퍼 스매시브라더스",
+    "source": "사쿠라이 마사히로 · 패미통 기고 번역",
+    "url": "https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/",
+    "anchor": "The Basics › Intentional Time Change 및 Damage Vibration › Keeping Hurtboxes Stationary.",
+    "observation": "마르스는 검끝 강타에서 정지가 더 길다. 피격 시 흔들리는 그림과 실제 피격 판정 위치를 분리한다.",
+    "transfer": "정확 방어에서만 촉수 끝이 꺾이도록 하고 실제 다음 공격 시각과 피해량이 같아야 한다.",
+    "failure": "촉수의 반동이 기절처럼 보이거나 피해·다음 턴이 달라지면 채택을 보류한다."
+  },
+  {
+    "id": "critical-beat",
+    "group": "contact",
+    "game": "데드 셀",
+    "source": "Motion Twin · 개발 당시 인터뷰",
+    "url": "https://80.lv/articles/interview-with-the-developers-of-dead-cells",
+    "anchor": "critical hits가 나오는 전투 피드백 답변. 정지·감속·피·전용 소리의 순서.",
+    "observation": "치명타에 한 프레임 정지와 짧은 후속 감속을 두고, 피가 튀는 그림과 전용 타격음을 결합했다.",
+    "transfer": "방어는 칼에서 번쩍한 뒤 반사된 촉수를 볼 시간을 준다. 연속 공격의 모든 타를 같은 강도로 정지시키지 않는다.",
+    "failure": "섬광이 걷히기 전에 다음 공격이 시작돼 한 타가 누락된 듯 보이면 후속 길이를 줄인다."
+  },
+  {
+    "id": "mh-weight",
+    "group": "contact",
+    "game": "몬스터 헌터 와일즈",
+    "source": "캡콤 · 토쿠다 유야 디렉터의 출시 전 비교",
+    "url": "https://www.youtube.com/watch?v=tWqiYSA-t8E&t=991s",
+    "anchor": "16:31 Hitstop/Sound Effects. 대검 참 모아베기 예시와 베타 피드백.",
+    "observation": "전작의 무게감이 과했다는 반응으로 정지를 줄였지만 와일즈 베타에선 타격이 약해졌다는 반응이 나왔다. 개발팀은 대검 강타로 조정 결과를 보여 줬다.",
+    "transfer": "지금의 6점 전투를 함께 보여 주고, 가벼운 1타와 강한 마지막 타를 따로 평가한다.",
+    "failure": "강타 한 컷이 더 좋아도 연타 전체가 늘어진다는 관찰이 나오면 두 장면을 분리해 재시험한다."
+  },
+  {
+    "id": "mix-parry",
+    "group": "mix",
+    "game": "클레르 옵스퀴르 33 원정대",
+    "source": "Sandfall Interactive 음향팀 · A Sound Effect 인터뷰",
+    "url": "https://www.asoundeffect.com/clair-obscur-expedition-33-game-audio/",
+    "anchor": "What was your approach to mixing Clair Obscur? Olivier Penchenier의 적 공격·패링·counter 답변.",
+    "observation": "적이 공격할 때 음악을 낮추고, 타격 때 다른 음원 레벨을 잠깐 비운다. 빠르게 연속되는 QTE에서는 이전 결과음도 새 신호에 자리를 내준다.",
+    "transfer": "후속 음향 실험에서는 금속음 크기와 게임 입력을 고정하고 접촉 순간 주변음만 낮춰 귀로 비교한다.",
+    "failure": "두 타가 한 타처럼 들리거나 입력 타이밍이 필요한 게임처럼 들리면 음향 우선순위를 재검토한다."
+  },
+  {
+    "id": "options-celeste",
+    "group": "restraint",
+    "game": "셀레스트 · 흔들림 강도",
+    "source": "제작진 공식 변경 기록",
+    "url": "https://www.celestegame.com/changelog.html",
+    "anchor": "Screenshake로 검색. Off / 50% / 100% 옵션과 50% 기본값 항목.",
+    "observation": "제작진은 흔들림을 끌 수 있는 옵션에 중간 강도를 추가했다. 변경 기록에는 50%를 기본값으로 정한 항목도 있다.",
+    "transfer": "동작 줄이기에서 이동성 효과가 빠져도 버틴 검사와 접촉점의 고정 표시가 판정을 전달해야 한다.",
+    "failure": "끄면 직접 피격과 정확 방어를 구별하기 어려우면 고정 포즈와 타점 표시를 먼저 조정한다."
+  },
+  {
+    "id": "options-shovel",
+    "group": "restraint",
+    "game": "쇼벨 나이트 · 화면 효과 설정",
+    "source": "Yacht Club Games · 공식 업데이트 노트",
+    "url": "https://www.yachtclubgames.com/blog/shovel-knight-update-notes/",
+    "anchor": "Screen Effects 옵션을 Screen Flash와 Screen Shake로 분리한 항목.",
+    "observation": "제작진은 화면 점멸과 화면 흔들림을 별도 설정으로 나눴다. 최소 점멸 설정은 밝은 색이 반복되는 폭포의 애니메이션 속도에도 적용했다.",
+    "transfer": "감소 모드에서는 움직임, 빛, 타점 식별을 각각 확인한다. 새 화면 흔들림이 사라지는 것과 남은 고정 표시의 판독은 별개다.",
+    "failure": "카메라를 끈 뒤에도 섬광이 화면을 덮거나 눈앞의 검이 묻히면 해당 빛의 면적부터 줄인다."
+  },
+  {
+    "id": "pose-darkest",
+    "group": "contact",
+    "game": "다키스트 던전",
+    "source": "크리스 부라사 · 아트 디렉션 인터뷰",
+    "url": "https://www.gamespot.com/articles/the-gothic-sensibilities-of-darkest-dungeon/1100-6424880/",
+    "anchor": "pose-to-pose combat presentation을 설명하는 현대 만화의 영향 단락.",
+    "observation": "부라사는 전투를 포즈에서 포즈로 전환하는 구성으로 정하고 그 컷이 돋보이도록 현대 만화를 참고했다.",
+    "transfer": "기준판의 높고 큰 올려막기 실루엣을 보존하고, 다음 그림에서 힘을 받은 슬라임을 읽게 한다.",
+    "failure": "팔·무릎의 설명을 늘리다 정상 속도에서 검사가 웅크린 모습으로 돌아가면 기준판을 유지한다."
+  }
+]

@@ -131,9 +131,34 @@ def validate_authored_upper(game,sheets):
     assert (keys,contacts)==(76,14),(keys,contacts)
     print(f'{keys} authored upper keys with {contacts} attack contacts verified.')
 
+def validate_direct_strike(source, keys, meta, geometry):
+    # Compare the full visible actor, including the hand on the hilt and the
+    # sleeve it emerges from. A steel mask alone missed the previous grip error.
+    with zipfile.ZipFile(source/'hero/Fantasy-Warrior.zip') as archive:
+        sheet=Image.open(io.BytesIO(archive.read('Fantasy Warrior/Sprites/Attack3.png'))).convert('RGBA')
+    poses=meta['poses']
+    for key,idx,left in [('attack-prepare',3,26),('attack',7,45)]:
+        pose=poses[key]
+        assert (pose['source'],pose['sourceFrame'],pose['sourceCrop'],pose['bladeRotation'])==(
+            'Attack3',idx,[left,44,104,60],0), (key,'whole source registration')
+        cell=sheet.crop((idx*162,0,(idx+1)*162,162))
+        for y in range(cell.height):
+            for x in range(cell.width):
+                p=cell.getpixel((x,y))
+                if not p[3] or p[:3]==(45,255,243):
+                    cell.putpixel((x,y),(0,0,0,0))
+        x1,y1,x2,y2=cell.getbbox()
+        assert left<=x1 and x2<=left+104 and 44<=y1 and y2<=104,(key,'actor cropped')
+        crop=cell.crop((left,44,left+104,104))
+        assert keys[key].tobytes()==crop.tobytes(), (key,'full source pose differs')
+        assert crop.getbbox()[3]==57 and crop.getpixel(tuple(pose['tip']))[3]==255,key
+    assert geometry['swordTip']==poses['attack']['tip']
+    print('Raised and low poses match both complete original weapon/hand/body silhouettes with no cropped actor pixels.')
+
+
 def validate_hero_and_pool(game):
     art=game/'public/art';source=game/'art-source'
-    # The swordsman: thirteen Aseprite keys plus the two part-layered guard heights.
+    # All runtime poses are keyed in the Aseprite file; guard-height exports also have layered PNGs.
     keys=aseprite(source/'hero/hero.aseprite')
     for key,image in keys.items():
         assert image.tobytes()==Image.open(art/f'hero-{key}.png').convert('RGBA').tobytes(),('hero',key)
@@ -154,7 +179,10 @@ def validate_hero_and_pool(game):
         image=Image.open(art/f'hero-{key}.png').convert('RGBA')
         for point in points:
             assert image.getpixel(tuple(point))[3]>100,('hero contact',key,point);anchors+=1
-    assert Image.open(art/'hero-attack.png').convert('RGBA').getpixel((94,42))[3]>100,'sword tip'
+    geometry=json.loads((game/'src/hero-geometry.json').read_text(encoding='utf-8'))
+    validate_direct_strike(source,keys,meta,geometry)
+    assert geometry['pivot']==meta['pivot'] and geometry['swordTip']==meta['poses']['attack']['tip']
+    assert Image.open(art/'hero-attack.png').convert('RGBA').getpixel(tuple(geometry['swordTip']))[3]>100,'sword tip'
     for image in map(Image.open,art.glob('hero-*.png')):
         assert image.size==(104,60) and image.convert('RGBA').getchannel('A').getbbox()[3]==57,('hero ground',image.filename)
     # The slime pool: every clip cell lies inside the rig, the layer sheet holds three
@@ -177,7 +205,7 @@ def validate_hero_and_pool(game):
     assert set(clips)<=set(spine['animations']),set(clips)-set(spine['animations'])
     for attachment in {a.get('path',n) for skin in spine['skins'] for slot in skin['attachments'].values() for n,a in slot.items()}:
         assert (source/'slime-pool/images'/f'{attachment}.png').exists(),attachment
-    print(f'{len(keys)+len(guards)} swordsman poses, {anchors} hero contact pixels, {cells} slime pool cells in {len(clips)} clips verified.')
+    print(f'{len(poses)} swordsman poses, {anchors} hero contact pixels, {cells} slime pool cells in {len(clips)} clips verified.')
 
 if __name__=='__main__':
     validate(Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parents[1])

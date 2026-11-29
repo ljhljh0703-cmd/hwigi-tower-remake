@@ -28,17 +28,37 @@ test.beforeEach(async ({ page }) => {
     const canvas = CanvasRenderingContext2D.prototype
     const clear = canvas.clearRect
     canvas.clearRect = function (...args) {
-      if (this.canvas.parentElement?.id === 'arena') window.upperSpriteDraws = []
+      if (this.canvas.parentElement?.id === 'arena') {
+        window.upperSpriteDraws = []
+        window.idleHero = undefined
+        window.arenaGround = undefined
+      }
       return clear.apply(this, args)
     }
     const draw = canvas.drawImage
+    const heroEdges = new WeakMap()
+    function paintedRight(image) {
+      if (heroEdges.has(image)) return heroEdges.get(image)
+      const surface = document.createElement('canvas')
+      surface.width = image.naturalWidth
+      surface.height = image.naturalHeight
+      const context = surface.getContext('2d')
+      draw.call(context, image, 0, 0)
+      const pixels = context.getImageData(0, 0, surface.width, surface.height).data
+      let right = 0
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i]) right = Math.max(right, ((i - 3) / 4) % surface.width + 1)
+      }
+      heroEdges.set(image, right)
+      return right
+    }
     canvas.drawImage = function (source, ...args) {
       if (this.canvas.parentElement?.id === 'arena') {
         if (source.src?.includes('/art/ui/backgrounds/') && args[1] === 204) window.arenaGround = args[5]
-        if (/\/art\/hero-idle(?:-breathe)?\.png$/.test(source.src ?? '') && args.length === 4) {
+        if (/\/art\/hero-idle(?:-breathe|-\d{2})?\.png$/.test(source.src ?? '') && args.length === 4) {
           const [x, y, width, height] = args
           const scale = width / source.naturalWidth
-          window.idleHero = { scale, scaleY: height / source.naturalHeight, foot: y + 57 * scale, right: x + 77 * scale }
+          window.idleHero = { scale, scaleY: height / source.naturalHeight, foot: y + 57 * scale, right: x + paintedRight(source) * scale }
         }
       }
       if (this.canvas.parentElement?.id === 'arena' && source.src?.includes('/art/motion/') && args.length === 8) {
@@ -133,7 +153,7 @@ async function resume(page, run) {
 async function verifyHeroOnFloor(page, scale = 2) {
   await expect.poll(() => page.evaluate(() => {
     const hero = window.idleHero
-    return hero && [hero.scale, hero.scaleY, hero.foot - window.arenaGround]
+    return hero && window.arenaGround !== undefined && [hero.scale, hero.scaleY, hero.foot - window.arenaGround]
   })).toEqual([scale, scale, 0])
   return page.evaluate(() => window.idleHero)
 }

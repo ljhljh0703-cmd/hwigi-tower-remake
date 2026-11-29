@@ -1,4 +1,5 @@
 import { mkdir } from 'node:fs/promises'
+import heroGeometry from '../src/hero-geometry.json' with { type: 'json' }
 import { join } from 'node:path'
 import { expect, test as base } from '@playwright/test'
 import manifest from '../art-source/enemy-motion/manifest.json' with { type: 'json' }
@@ -182,9 +183,9 @@ async function keepLayout(page, actors) {
   const fore = await page.locator('#intent').boundingBox()
   const hps = await page.locator('.combatant:not([hidden]) .vital').evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().toJSON()))
   const hero = actors.find(({ art }) => art === 'hero-idle.png')
-  // 104x60 swordsman sheet: the idle ink spans 65x48 texels at a whole 2x scale.
+  // Fantasy Warrior, unscaled source idle: 39 x 45 painted texels.
   expect(hero.scale).toBe(2)
-  expect(hero.box.slice(2)).toEqual([130, 96])
+  expect(hero.box.slice(2)).toEqual([78, 90])
   expect(hero.smoothing).toBe(false)
   for (const actor of actors) {
     const [x, y, w, h] = actor.box
@@ -193,7 +194,7 @@ async function keepLayout(page, actors) {
     expect(y).toBeGreaterThanOrEqual(0)
     expect(Math.abs(y + h - (hero.box[1] + hero.box[3]))).toBeLessThanOrEqual(1)
     const horizontalOverlap = arena.x + x < fore.x + fore.width && arena.x + x + w > fore.x
-    if (horizontalOverlap) expect(fore.y + fore.height).toBeLessThanOrEqual(arena.y + y)
+    if (horizontalOverlap) expect(fore.y + fore.height, `${actor.art} bounds ${actor.box} vs forecast ${JSON.stringify(fore)} on ${await page.locator('#encounter-name').textContent()}`).toBeLessThanOrEqual(arena.y + y)
     for (const hp of hps) expect(hp.top).toBeGreaterThan(arena.y + y + h)
   }
   const sorted = [...hps].sort((a, b) => a.left - b.left)
@@ -248,7 +249,7 @@ function opaqueAt(actor, x, y, tolerance = 1) {
 }
 
 // Centre of the painted sword-tip texel in hero-attack.png (checked by scripts/verify_art.py).
-const heroSwordTip = [94.5, 42.5]
+const heroSwordTip = heroGeometry.swordTip.map(value => value + .5)
 
 const guardContacts = ['guard-brace', 'guard-middle', 'guard-low']
 
@@ -264,7 +265,7 @@ function incomingTouches({ actors }, heroArt, enemyArt) {
   return hero && foe && opaqueAt(hero, foe.x + (foe.contact[0] + .5) * foe.scale, foe.y + (foe.contact[1] + .5) * foe.scale, 2)
 }
 
-test('자물쇠의 공방 10컷과 칼끝 접촉을 확인한다', async ({ page }, info) => {
+test('자물쇠 공방에서 든 검이 곧바로 타점에 닿고 방어가 이어진다', async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   const init = encounter('lock')
   const run = withBattle(init, { turn: 1, dice: [1, 2, 4, 1], slots: [null, null, null, null] })
@@ -277,6 +278,14 @@ test('자물쇠의 공방 10컷과 칼끝 접촉을 확인한다', async ({ page
   await expect(page.locator('#turn')).toHaveAttribute('aria-label', '2턴')
   const attack = await page.evaluate(() => window.arenaFrames)
   expect(attack.some((frame) => bladeTouches(frame, 'lock.png'))).toBe(true)
+  const sequence = attack.map(frame => frame.actors.find(actor => actor.art.startsWith('hero-'))?.art)
+    .filter(Boolean).filter((art, index, all) => index === 0 || art !== all[index - 1])
+  const raised = sequence.indexOf('hero-attack-prepare.png')
+  expect(raised).toBeGreaterThanOrEqual(0)
+  expect(sequence[raised + 1]).toBe('hero-attack.png')
+  for (const retired of ['hero-step.png', 'hero-attack-descend.png', 'hero-attack-follow.png']) {
+    expect(sequence).not.toContain(retired)
+  }
   const turn = withBattle(init, { turn: 1, dice: [3, 3, 6, 1], slots: [null, null, null, null] })
   await resume(page, turn)
   await put(page, 'guard', [0, 1, 2, 3])
@@ -290,7 +299,7 @@ test('자물쇠의 공방 10컷과 칼끝 접촉을 확인한다', async ({ page
   const defense = await page.evaluate(() => window.arenaFrames)
   const frames = [...attack, ...defense]
   const poses = new Set(frames.flatMap(({ actors }) => actors.map(({ art }) => art)))
-  for (const pose of ['idle', 'guard-lift', 'guard', 'attack-prepare', 'step', 'attack', 'attack-follow', 'hit', 'recover']) {
+  for (const pose of ['idle', 'guard-lift', 'guard', 'attack-prepare', 'attack', 'hit', 'recover']) {
     expect(poses, pose).toContain(`hero-${pose}.png`)
   }
   expect(poses, 'guard contact').toContain(stance)
