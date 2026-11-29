@@ -1212,11 +1212,12 @@ main[data-screen='battle'] {
 }
 #intent .intent-escort { color: #f6c795; white-space: nowrap; }
 #encounter-name { position: absolute; z-index: 1; inset: var(--encounter-name-top, 10px) auto auto 10px; color: #f9d9ab; font-size: .9rem; }
-.encounter[data-low-title]:not(.boss-room) #encounter-name {
+/* Once the enemy falls, keep its name above the floor where fragments land. */
+.encounter[data-low-title]:not(.boss-room, :has(#enemy-hp[data-empty])) #encounter-name {
   inset: calc(var(--ground) + 2px) 10px auto auto;
   line-height: 14px;
 }
-.encounter[data-low-title]:not(.boss-room):is(:has(#charge-stop:not([hidden])), :has(#enemy-status:not([hidden]))) #encounter-name {
+.encounter[data-low-title]:not(.boss-room, :has(#enemy-hp[data-empty])):is(:has(#charge-stop:not([hidden])), :has(#enemy-status:not([hidden]))) #encounter-name {
   inset-inline: 10px auto;
 }
 .boss-room #encounter-name {

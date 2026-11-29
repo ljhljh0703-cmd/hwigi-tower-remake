@@ -28,7 +28,11 @@ test.beforeEach(async ({ page }) => {
     const canvas = CanvasRenderingContext2D.prototype
     const clear = canvas.clearRect
     canvas.clearRect = function (...args) {
-      if (this.canvas.parentElement?.id === 'arena') window.upperSpriteDraws = []
+      if (this.canvas.parentElement?.id === 'arena') {
+        window.upperSpriteDraws = []
+        window.idleHero = undefined
+        window.arenaGround = undefined
+      }
       return clear.apply(this, args)
     }
     const draw = canvas.drawImage
@@ -51,7 +55,7 @@ test.beforeEach(async ({ page }) => {
     canvas.drawImage = function (source, ...args) {
       if (this.canvas.parentElement?.id === 'arena') {
         if (source.src?.includes('/art/ui/backgrounds/') && args[1] === 204) window.arenaGround = args[5]
-        if (/\/art\/hero-idle(?:-breathe)?\.png$/.test(source.src ?? '') && args.length === 4) {
+        if (/\/art\/hero-idle(?:-breathe|-\d{2})?\.png$/.test(source.src ?? '') && args.length === 4) {
           const [x, y, width, height] = args
           const scale = width / source.naturalWidth
           window.idleHero = { scale, scaleY: height / source.naturalHeight, foot: y + 57 * scale, right: x + paintedRight(source) * scale }
@@ -149,7 +153,7 @@ async function resume(page, run) {
 async function verifyHeroOnFloor(page, scale = 2) {
   await expect.poll(() => page.evaluate(() => {
     const hero = window.idleHero
-    return hero && [hero.scale, hero.scaleY, hero.foot - window.arenaGround]
+    return hero && window.arenaGround !== undefined && [hero.scale, hero.scaleY, hero.foot - window.arenaGround]
   })).toEqual([scale, scale, 0])
   return page.evaluate(() => window.idleHero)
 }

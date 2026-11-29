@@ -101,8 +101,14 @@ for (const action of ['guard', 'attack']) {
       return { samples: window.motionReview.samples, images: window.motionReview.images }
     })
     const used = new Set(samples.map(s => s.pose))
-    const captured = new Set(images.filter(s => s.phase === 'exchange').map(s => s.pose))
-    for (const key of action === 'guard' ? ['guard','guard-brace'] : ['attack','attack-follow','hit','recover']) expect(captured.has(key),key+' must appear in the recorded clip').toBeTruthy()
+    const exchange = samples.filter(sample => sample.phase === 'exchange').map(sample => sample.pose)
+    if (action === 'attack') {
+      expect(exchange.slice(0, 2)).toEqual(['attack-prepare', 'attack'])
+      expect(exchange.filter(pose => pose.startsWith('attack') || pose === 'step')).toEqual(['attack-prepare', 'attack'])
+    }
+    const captured = new Set(images.filter(image => image.phase === 'exchange').map(image => image.pose))
+    const required = action === 'guard' ? ['guard', 'guard-brace'] : ['attack-prepare', 'attack', 'hit', 'recover']
+    for (const pose of required) expect(captured.has(pose), pose + ' must appear in the recorded clip').toBeTruthy()
     if (root) {
       const hashes = {}
       for (const pose of used) hashes[pose] = await assets.get('hero-'+pose+'.png')
